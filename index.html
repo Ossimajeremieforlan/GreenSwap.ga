@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087c5a">
+<title>GreenSwap Gabon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#202a31;font-family:Arial,sans-serif;padding-bottom:85px}
+header{height:90px;background:#087c5a;color:white;display:flex;align-items:center;justify-content:space-between;padding:15px 4%;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:900;display:flex;align-items:center;gap:9px}
+.brand span{font-size:28px}
+.profile-icon{background:#159b76;border:1px solid #54c5a2;border-radius:50%;padding:12px;font-weight:bold}
+main{padding:12px 4% 25px;max-width:850px;margin:auto}
+.top-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campus,.publish{border-radius:27px;padding:20px;min-height:145px}
+.campus{background:#e9fbf4;border:1px solid #c4ecdc;color:#075d46}
+.campus b{display:block;font-size:18px;margin-bottom:10px}
+.campus strong{display:block;line-height:1.4}
+.campus a{display:inline-block;color:#078360;font-weight:bold;margin-top:12px;cursor:pointer}
+.publish{background:#079b70;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:bold;cursor:pointer}
+.plus{font-size:34px;background:white;color:#079b70;border-radius:50%;width:39px;height:39px;line-height:39px;margin-bottom:10px}
+h2{font-size:19px;margin:27px 0 15px}
+.subtitle{font-size:15px;color:#858b91;font-weight:bold;letter-spacing:.5px;margin-top:28px}
+.filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
+.filters button{white-space:nowrap;border:0;border-radius:25px;padding:13px 20px;background:#f1f3f5;color:#454b52;font-size:15px;font-weight:bold}
+.filters button.active{background:#087c5a;color:white}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading a{color:#078360;font-weight:bold;cursor:pointer}
+.listing{display:flex;align-items:center;gap:15px;border:1px solid #e7e9e8;border-radius:25px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px #00000008;min-height:150px}
+.product-icon{height:110px;width:110px;min-width:110px;border-radius:19px;background:#f1f4f3;display:grid;place-items:center;font-size:42px;color:#087c5a}
+.product-info{min-width:0;flex:1}
+.product-info h3{font-size:16px;margin:0 0 12px;line-height:1.4}
+.school{font-size:14px;color:#168265;font-weight:bold;margin-bottom:12px}
+.price{font-size:22px;font-weight:900}
+.boost{background:#fff3c9;color:#93601d;padding:8px;border-radius:7px;font-size:12px;font-weight:bold;white-space:nowrap}
+.boost-btn{display:block;margin-top:10px;margin-left:auto;background:#e9fbf4;color:#087c5a;border:1px solid #c5e9db;border-radius:12px;padding:10px;font-weight:bold}
+.payment{margin-top:28px;padding:22px 15px;background:#eafbf5;border:1px solid #c6eddf;border-radius:27px;text-align:center;color:#176b53}
+.payment h3{margin:5px 0 10px}
+.payment p{color:#65746f;line-height:1.5}
+.payment button{background:white;color:#147d60;border:1px solid #d8e9e2;margin:5px;padding:11px;border-radius:12px;font-weight:bold}
+.page{display:none;padding-top:20px}
+.page.show{display:block}
+.panel{border:1px solid #e5ece8;border-radius:18px;padding:17px;margin:14px 0}
+input,select,textarea{width:100%;padding:14px;border:1px solid #dce5df;border-radius:10px;margin:7px 0 14px;font-size:15px}
+label{font-size:14px;font-weight:bold}
+.action{width:100%;border:0;border-radius:11px;padding:14px;background:#087c5a;color:white;font-weight:bold;font-size:15px}
+.muted{color:#77827d;font-size:13px;line-height:1.5}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e7e7e7;display:flex;justify-content:space-around;padding:11px 2% 8px;z-index:10}
+.bottom button{background:transparent;border:0;color:#9ba1a8;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:bold}
+.bottom button.active{color:#087c5a}
+.bottom .ico{font-size:24px}
+.notice{background:#fff6df;padding:12px;border-radius:10px;color:#745b25;font-size:13px;line-height:1.5}
+@media(max-width:390px){.product-icon{width:80px;min-width:80px;height:90px}.listing{gap:10px;padding:12px}.product-info h3{font-size:14px}.price{font-size:19px}.boost{font-size:10px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span>🌿</span> GREEN SWAP GABON</div>
+ <div style="display:flex;gap:18px;align-items:center">
+  <span onclick="showPage('messages')" style="font-size:23px;cursor:pointer">🔔</span>
+  <div class="profile-icon" onclick="showPage('profile')">GG</div>
+ </div>
+</header>
+
+<main>
+<section id="home" class="page show">
+ <div class="top-cards">
+  <div class="campus">
+   <b>📍 Campus sélectionné</b>
+   <strong id="currentCampus">Choisir mon établissement</strong>
+   <a onclick="showPage('campus')">Changer de campus</a>
+  </div>
+  <div class="publish" onclick="showPage('publish')">
+   <div class="plus">+</div>
+   Publier une annonce
+  </div>
+ </div>
+
+ <div class="subtitle">FILTRES RAPIDES</div>
+ <div class="filters" style="margin-top:17px">
+  <button class="active" onclick="filterProducts('Tous',this)">Tous</button>
+  <button onclick="filterProducts('Livres',this)">Livres</button>
+  <button onclick="filterProducts('Fournitures',this)">Fournitures</button>
+  <button onclick="filterProducts('Services',this)">Services</button>
+ </div>
+
+ <div class="heading">
+  <h2>Annonces récentes</h2>
+  <a onclick="showPage('search')">Voir tout</a>
+ </div>
+ <div id="listingContainer"></div>
+
+ <div class="payment">
+  <h3>🔒 Paiement sécurisé</h3>
+  <p>Réglez vos abonnements et boosts via les moyens de paiement disponibles, sans exposer votre numéro marchand sur la plateforme.</p>
+  <button>Airtel Money</button><button>Moov Money</button>
+  <p class="muted">Paiements à connecter avec CinetPay. Aucune transaction n'est encore activée.</p>
+ </div>
+</section>
+
+<section id="campus" class="page">
+ <h2>📍 Campus & GPS</h2>
+ <div class="panel">
+  <label>Rechercher ton établissement</label>
+  <input id="campusInput" placeholder="Nom de ton école ou université">
+  <button class="action" onclick="chooseCampus()">Sélectionner cet établissement</button>
+  <hr>
+  <button class="action" onclick="getGPS()">Activer ma localisation GPS</button>
+  <p id="gpsResult" class="muted"></p>
+ </div>
+ <div class="panel">
+  <h3>Mon établissement n'est pas dans la liste ?</h3>
+  <form id="newSchoolForm">
+   <label>Nom de l'établissement</label>
+   <input id="newSchool" required placeholder="Nom de l'établissement">
+   <label>Ville</label>
+   <input id="schoolCity" required placeholder="Ville">
+   <button class="action">Proposer un établissement</button>
+  </form>
+  <p id="schoolMessage" class="muted"></p>
+ </div>
+</section>
+
+<section id="search" class="page">
+ <h2>🔎 Rechercher</h2>
+ <input id="searchInput" placeholder="Livre, calculatrice, sac..." oninput="renderListings()">
+ <div id="searchResults"></div>
+</section>
+
+<section id="publish" class="page">
+ <h2>＋ Publier une annonce</h2>
+ <div class="panel">
+  <form id="productForm">
+   <label>Nom de l'article</label>
+   <input id="pName" required placeholder="Nom du produit">
+   <label>Catégorie</label>
+   <select id="pCategory"><option>Livres</option><option>Fournitures</option><option>Services</option></select>
+   <label>Prix en FCFA</label>
+   <input id="pPrice" type="number" min="0" required>
+   <label>Établissement</label>
+   <input id="pSchool" placeholder="Ton établissement">
+   <label>Description</label>
+   <textarea id="pDescription" placeholder="Description de ton article"></textarea>
+   <button class="action">Publier mon annonce</button>
+  </form>
+  <p class="muted">Prototype : les annonces sont conservées sur cet appareil uniquement. Une base de données sera connectée pour les rendre visibles à tous.</p>
+ </div>
+</section>
+
+<section id="messages" class="page">
+ <h2>💬 Messages</h2>
+ <div class="panel">
+  <p>Ta messagerie GreenSwap apparaîtra ici.</p>
+  <p class="muted">La messagerie entre acheteurs et vendeurs nécessite encore une base de données et une authentification.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Mon profil</h2>
+ <div class="panel">
+  <label>Nom</label><input id="profileName" placeholder="Ton nom">
+  <label>Établissement</label><input id="profileSchool" placeholder="Ton établissement">
+  <button class="action" onclick="saveProfile()">Enregistrer</button>
+ </div>
+ <div class="panel">
+  <h3>⭐ Espace vendeur</h3>
+  <p>VIP Starter : 1 500 FCFA/mois</p>
+  <p>VIP Premium : 3 000 FCFA/mois</p>
+  <p>Boosts : 500 FCFA / 48 h · 1 000 FCFA / 7 jours · 2 000 FCFA / 15 jours</p>
+  <button class="action" onclick="showPage('vip')">Voir les abonnements</button>
+ </div>
+ <div class="panel">
+  <h3>📊 Mes statistiques</h3>
+  <p>Annonces publiées : <strong id="myCount">0</strong></p>
+  <p>Transactions enregistrées : 0</p>
+  <p class="muted">Les statistiques réelles seront disponibles après connexion de la base de données.</p>
+ </div>
+</section>
+
+<section id="vip" class="page">
+ <h2>⭐ Abonnements vendeurs</h2>
+ <div class="panel"><h3>VIP Starter</h3><h2>1 500 FCFA/mois</h2><p>15 annonces, badge VIP et statistiques.</p><button class="action" onclick="vipRequest('Starter')">Choisir Starter</button></div>
+ <div class="panel"><h3>VIP Premium</h3><h2>3 000 FCFA/mois</h2><p>40 annonces, statistiques avancées et mise en avant mensuelle.</p><button class="action" onclick="vipRequest('Premium')">Choisir Premium</button></div>
+ <p id="vipMessage" class="muted"></p>
+</section>
+
+<section id="admin" class="page">
+ <h2>Tableau de bord DG</h2>
+ <div class="panel">
+  <h3>Statistiques de démonstration</h3>
+  <p>Annonces sur cet appareil : <strong id="adminCount">0</strong></p>
+  <p>Établissements proposés : <strong id="adminSchools">0</strong></p>
+  <p>Revenus vérifiés : <strong>0 FCFA</strong></p>
+  <p class="muted">Un accès administrateur sécurisé et des données partagées restent à mettre en place.</p>
+ </div>
+</section>
+</main>
+
+<div class="bottom">
+ <button class="active" onclick="showPage('home',this)"><span class="ico">⌂</span>Accueil</button>
+ <button onclick="showPage('campus',this)"><span class="ico">📍</span>Campus & GPS</button>
+ <button onclick="showPage('search',this)"><span class="ico">⌕</span>Rechercher</button>
+ <button onclick="showPage('messages',this)"><span class="ico">●</span>Messages</button>
+ <button onclick="showPage('profile',this)"><span class="ico">♟</span>Profil</button>
+</div>
+
+<script>
+const initial=[
+ {name:"Calcul scientifique - Manuel 3e éd.",category:"Livres",school:"UOB · Libreville",price:5000,icon:"📗"},
+ {name:"Calculatrice Casio FX-991",category:"Fournitures",school:"USTM · Franceville",price:12000,icon:"🧮"}
+];
+let listings=JSON.parse(localStorage.getItem("gs_products")||"null")||initial;
+let proposals=JSON.parse(localStorage.getItem("gs_schools")||"[]");
+let activeFilter="Tous";
+
+function persist(){
+ localStorage.setItem("gs_products",JSON.stringify(listings));
+ localStorage.setItem("gs_schools",JSON.stringify(proposals));
+}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ renderListings();
+ window.scrollTo(0,0);
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function card(p){
+ return `<article class="listing">
+ <div class="product-icon">${p.icon||"📦"}</div>
+ <div class="product-info">
+ <span class="boost">★ BOOST</span>
+ <h3>${escapeHTML(p.name)}</h3>
+ <div class="school">▦ ${escapeHTML(p.school||"Gabon")}</div>
+ <div class="price">${Number(p.price).toLocaleString("fr-FR")} FCFA</div>
+ <button class="boost-btn" onclick="showPage('vip')">Booster mon annonce</button>
+ </div></article>`;
+}
+function renderListings(){
+ let q=(document.getElementById("searchInput")?.value||"").toLowerCase();
+ let result=listings.filter(p=>(activeFilter==="Tous"||p.category===activeFilter)&&
+ (p.name.toLowerCase().includes(q)||p.school.toLowerCase().includes(q)));
+ document.getElementById("listingContainer").innerHTML=result.map(card).join("")||"<p>Aucune annonce pour le moment.</p>";
+ document.getElementById("searchResults").innerHTML=result.map(card).join("")||"<p>Aucun résultat.</p>";
+ document.getElementById("myCount").textContent=listings.length;
+ document.getElementById("adminCount").textContent=listings.length;
+ document.getElementById("adminSchools").textContent=proposals.length;
+}
+function filterProducts(cat,btn){
+ activeFilter=cat;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderListings();
+}
+function chooseCampus(){
+ let v=document.getElementById("campusInput").value.trim();
+ if(!v)return alert("Entre le nom de ton établissement.");
+ document.getElementById("currentCampus").textContent=v;
+ localStorage.setItem("gs_campus",v);
+ alert("Campus sélectionné sur cet appareil.");
+}
+document.getElementById("currentCampus").textContent=localStorage.getItem("gs_campus")||"Choisir mon établissement";
+function getGPS(){
+ let out=document.getElementById("gpsResult");
+ if(!navigator.geolocation){out.textContent="GPS indisponible sur ce navigateur.";return;}
+ out.textContent="Demande d'autorisation...";
+ navigator.geolocation.getCurrentPosition(
+ p=>out.textContent="Position obtenue. Latitude : "+p.coords.latitude.toFixed(4)+", longitude : "+p.coords.longitude.toFixed(4)+".",
+ ()=>out.textContent="Position indisponible ou autorisation refusée."
+ );
+}
+document.getElementById("newSchoolForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ proposals.push({name:document.getElementById("newSchool").value,city:document.getElementById("schoolCity").value});
+ persist();
+ document.getElementById("schoolMessage").textContent="Proposition enregistrée sur cet appareil. Elle devra être validée par l'administration.";
+ e.target.reset();renderListings();
+});
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ listings.unshift({
+ name:document.getElementById("pName").value,
+ category:document.getElementById("pCategory").value,
+ price:Number(document.getElementById("pPrice").value),
+ school:document.getElementById("pSchool").value||"Gabon",
+ icon:"📦"
+ });
+ persist();e.target.reset();renderListings();showPage("home");
+ alert("Annonce ajoutée sur cet appareil.");
+});
+function saveProfile(){
+ localStorage.setItem("gs_profile",document.getElementById("profileName").value);
+ localStorage.setItem("gs_profile_school",document.getElementById("profileSchool").value);
+ alert("Profil enregistré sur cet appareil.");
+}
+document.getElementById("profileName").value=localStorage.getItem("gs_profile")||"";
+document.getElementById("profileSchool").value=localStorage.getItem("gs_profile_school")||"";
+function vipRequest(plan){
+ document.getElementById("vipMessage").textContent="Formule "+plan+" choisie. Le paiement réel doit être connecté à CinetPay avant activation.";
+}
+renderListings();
+</script>
+</body>
+</html>
