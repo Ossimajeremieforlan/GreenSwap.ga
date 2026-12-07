@@ -308,21 +308,16 @@ function vipRequest(plan){
 renderListings();
 </script>
  
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+  getAuth, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
 import {
-  getFirestore,
-  doc,
-  setDoc,
-  serverTimestamp
+  getFirestore, doc, setDoc, collection,
+  addDoc, onSnapshot, query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -338,60 +333,151 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Création de compte
-window.gsSignup = async function(email, password, name) {
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
+const publishForm = document.getElementById("productForm");
 
+publishForm.insertAdjacentHTML("beforebegin", `
+  <div class="panel" id="gsAccount">
+    <h3>Compte GreenSwap</h3>
+    <p id="gsStatus">Tu n'es pas connecté.</p>
+    <form id="gsSignup">
+      <input id="gsName" placeholder="Ton nom" required>
+      <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required>
+      <input id="gsPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" required>
+      <button class="action">Créer mon compte</button>
+    </form>
+    <hr>
+    <form id="gsLogin">
+      <input id="gsLoginEmail" type="email" placeholder="Adresse e-mail" required>
+      <input id="gsLoginPassword" type="password" placeholder="Mot de passe" required>
+      <button class="action">Se connecter</button>
+    </form>
+    <button class="action" id="gsLogout" type="button" hidden>Se déconnecter</button>
+  </div>
+`);
+
+document.getElementById("gsSignup").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const name = document.getElementById("gsName").value.trim();
+    const email = document.getElementById("gsEmail").value.trim();
+    const password = document.getElementById("gsPassword").value;
+    const result = await createUserWithEmailAndPassword(auth, email, password);
     await setDoc(doc(db, "users", result.user.uid), {
-      email: result.user.email,
-      name: name || "",
+      name, email, createdAt: serverTimestamp()
+    });
+    alert("Compte créé avec succès !");
+    e.target.reset();
+  } catch (error) {
+    alert("Erreur : " + error.message);
+  }
+});
+
+document.getElementById("gsLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("gsLoginEmail").value.trim(),
+      document.getElementById("gsLoginPassword").value
+    );
+    alert("Connexion réussie !");
+    e.target.reset();
+  } catch (error) {
+    alert("Erreur : " + error.message);
+  }
+});
+
+document.getElementById("gsLogout").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, user => {
+  window.gsCurrentUser = user;
+  document.getElementById("gsStatus").textContent =
+    user ? "Connecté : " + user.email : "Tu n'es pas connecté.";
+  document.getElementById("gsSignup").hidden = !!user;
+  document.getElementById("gsLogin").hidden = !!user;
+  document.getElementById("gsLogout").hidden = !user;
+});
+
+function safe(value) {
+  return String(value || "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+  );
+}
+
+window.renderListings = function() {
+  const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
+  const result = (window.gsCloudListings || []).filter(p =>
+    String(p.name || "").toLowerCase().includes(q) ||
+    String(p.school || "").toLowerCase().includes(q)
+  );
+
+  const html = result.map(p => `
+    <article class="listing">
+      <div class="product-icon">📦</div>
+      <div class="product-info">
+        <h3>${safe(p.name)}</h3>
+        <div class="school">▦ ${safe(p.school || "Gabon")}</div>
+        <div class="price">${Number(p.price || 0).toLocaleString("fr-FR")} FCFA</div>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("listingContainer").innerHTML =
+    html || "<p>Aucune annonce pour le moment.</p>";
+  document.getElementById("searchResults").innerHTML =
+    html || "<p>Aucun résultat.</p>";
+  document.getElementById("myCount").textContent = result.length;
+  document.getElementById("adminCount").textContent = result.length;
+};
+
+publishForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  const user = auth.currentUser;
+  if (!user) {
+    alert("Connecte-toi ou crée un compte avant de publier.");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "listings"), {
+      name: document.getElementById("pName").value.trim(),
+      category: document.getElementById("pCategory").value,
+      price: Number(document.getElementById("pPrice").value),
+      school: document.getElementById("pSchool").value.trim() || "Gabon",
+      description: document.getElementById("pDescription").value.trim(),
+      sellerUid: user.uid,
       createdAt: serverTimestamp()
     });
 
-    alert("Compte GreenSwap créé avec succès !");
-    return true;
+    publishForm.reset();
+    alert("Annonce publiée sur GreenSwap !");
+    showPage("home");
   } catch (error) {
-    alert("Erreur : " + error.message);
-    return false;
+    alert("Publication impossible : " + error.message);
   }
-};
+}, true);
 
-// Connexion
-window.gsLogin = async function(email, password) {
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    alert("Connexion réussie !");
-    return true;
-  } catch (error) {
-    alert("Erreur : " + error.message);
-    return false;
-  }
-};
+const listingsQuery = query(
+  collection(db, "listings"),
+  orderBy("createdAt", "desc")
+);
 
-// Déconnexion
-window.gsLogout = async function() {
-  await signOut(auth);
-};
-
-// État du compte
-onAuthStateChanged(auth, user => {
-  window.gsCurrentUser = user;
-  document.dispatchEvent(
-    new CustomEvent("greenswap-auth", {
-      detail: {
-        connected: !!user,
-        uid: user?.uid || null,
-        email: user?.email || null
-      }
-    })
-  );
+onSnapshot(listingsQuery, snapshot => {
+  window.gsCloudListings = snapshot.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+  window.renderListings();
+}, error => {
+  console.error("Erreur Firestore :", error);
+  alert("Erreur de chargement des annonces : " + error.message);
 });
 
-console.log("GreenSwap Firebase initialisé");
+console.log("GreenSwap connecté à Firebase !");
 </script>
+
 
 </body>
 </html>
