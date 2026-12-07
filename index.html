@@ -307,5 +307,91 @@ function vipRequest(plan){
 }
 renderListings();
 </script>
+ 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBadf36-aCSPnREXLs2j9h6VR616sJE4Gw",
+  authDomain: "greenswag-gabon.firebaseapp.com",
+  projectId: "greenswag-gabon",
+  storageBucket: "greenswag-gabon.firebasestorage.app",
+  messagingSenderId: "272376363411",
+  appId: "1:272376363411:web:12bc902eba4765f77a1066"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Création de compte
+window.gsSignup = async function(email, password, name) {
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await setDoc(doc(db, "users", result.user.uid), {
+      email: result.user.email,
+      name: name || "",
+      createdAt: serverTimestamp()
+    });
+
+    alert("Compte GreenSwap créé avec succès !");
+    return true;
+  } catch (error) {
+    alert("Erreur : " + error.message);
+    return false;
+  }
+};
+
+// Connexion
+window.gsLogin = async function(email, password) {
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Connexion réussie !");
+    return true;
+  } catch (error) {
+    alert("Erreur : " + error.message);
+    return false;
+  }
+};
+
+// Déconnexion
+window.gsLogout = async function() {
+  await signOut(auth);
+};
+
+// État du compte
+onAuthStateChanged(auth, user => {
+  window.gsCurrentUser = user;
+  document.dispatchEvent(
+    new CustomEvent("greenswap-auth", {
+      detail: {
+        connected: !!user,
+        uid: user?.uid || null,
+        email: user?.email || null
+      }
+    })
+  );
+});
+
+console.log("GreenSwap Firebase initialisé");
+</script>
+
 </body>
 </html>
