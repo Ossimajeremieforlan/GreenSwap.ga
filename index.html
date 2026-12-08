@@ -559,13 +559,13 @@ window.deleteMyListing = async function(id) {
     return;
   }
 
-  if (!confirm("Veux-tu vraiment supprimer cette annonce ?")) {
-    return;
   if (!(await window.showGSConfirm("Veux-tu vraiment supprimer cette annonce ?"))) {
   return;
 }
-    await deleteDoc(doc(db, "listings", id));
-    alert("Annonce supprimée avec succès !");
+
+try {
+  await deleteDoc(doc(db, "listings", id));
+  alert("Annonce supprimée avec succès !");
   } catch (error) {
     alert("Erreur lors de la suppression : " + error.message);
   }
