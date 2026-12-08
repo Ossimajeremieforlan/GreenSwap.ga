@@ -298,7 +298,25 @@ window.showGSNotification = function(message,type="success"){
 window.alert = function(message){
   window.showGSNotification(message,"success");
 };
+let gsConfirmResolver = null;
 
+window.showGSConfirm = function(message){
+  document.getElementById("gsConfirmMessage").textContent = message;
+  document.getElementById("gsConfirm").style.display = "flex";
+
+  return new Promise(resolve => {
+    gsConfirmResolver = resolve;
+  });
+};
+
+window.resolveGSConfirm = function(answer){
+  document.getElementById("gsConfirm").style.display = "none";
+
+  if(gsConfirmResolver){
+    gsConfirmResolver(answer);
+    gsConfirmResolver = null;
+  }
+};
 function persist(){
  localStorage.setItem("gs_products",JSON.stringify(listings));
  localStorage.setItem("gs_schools",JSON.stringify(proposals));
