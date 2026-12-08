@@ -470,7 +470,32 @@ window.renderListings = function() {
   document.getElementById("myCount").textContent = result.length;
   document.getElementById("adminCount").textContent = result.length;
 };
+window.deleteMyListing = async function(id) {
+  const user = auth.currentUser;
 
+  if (!user) {
+    alert("Connecte-toi d'abord.");
+    return;
+  }
+
+  const listing = (window.gsCloudListings || []).find(p => p.id === id);
+
+  if (!listing || listing.sellerUid !== user.uid) {
+    alert("Tu ne peux supprimer que tes propres annonces.");
+    return;
+  }
+
+  if (!confirm("Veux-tu vraiment supprimer cette annonce ?")) {
+    return;
+  }
+
+  try {
+    await deleteDoc(doc(db, "listings", id));
+    alert("Annonce supprimée avec succès !");
+  } catch (error) {
+    alert("Erreur lors de la suppression : " + error.message);
+  }
+};
 publishForm.addEventListener("submit", async e => {
   e.preventDefault();
   e.stopImmediatePropagation();
