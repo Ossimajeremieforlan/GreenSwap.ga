@@ -583,7 +583,7 @@ boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "paym
       createdAt: serverTimestamp()
     });
 
-    publishForm.reset();
+    publishForm.reset();window.gsPublishing = false;
     alert("Annonce publiée sur GreenSwap !");
     showPage("home");
   } catch (error) {
