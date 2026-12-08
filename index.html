@@ -543,9 +543,9 @@ ${p.boostPlan && p.boostPlan !== "none" ? `
     html || "<p>Aucune annonce pour le moment.</p>";
   document.getElementById("searchResults").innerHTML =
     html || "<p>Aucun résultat.</p>";
-  document.getElementById("myCount").textContent = result.length;
-  document.getElementById("adminCount").textContent = result.length;
-};
+  if (!(await window.showGSConfirm("Veux-tu vraiment supprimer cette annonce ?"))) {
+  return;
+  }
 window.deleteMyListing = async function(id) {
   const user = auth.currentUser;
 
