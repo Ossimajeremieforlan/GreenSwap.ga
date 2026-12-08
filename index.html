@@ -562,7 +562,8 @@ try {
 publishForm.addEventListener("submit", async e => {
   e.preventDefault();
   e.stopImmediatePropagation();
-
+if (window.gsPublishing) return;
+window.gsPublishing = true;
   const user = auth.currentUser;
   if (!user) {
     alert("Connecte-toi ou crée un compte avant de publier.");
