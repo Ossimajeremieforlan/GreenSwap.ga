@@ -383,18 +383,7 @@ document.getElementById("newSchoolForm").addEventListener("submit",e=>{
  document.getElementById("schoolMessage").textContent="Proposition enregistrée sur cet appareil. Elle devra être validée par l'administration.";
  e.target.reset();renderListings();
 });
-document.getElementById("productForm").addEventListener("submit",e=>{
- e.preventDefault();
- listings.unshift({
- name:document.getElementById("pName").value,
- category:document.getElementById("pCategory").value,
- price:Number(document.getElementById("pPrice").value),
- school:document.getElementById("pSchool").value||"Gabon",
- icon:"📦"
- });
- persist();e.target.reset();renderListings();showPage("home");
- alert("Annonce ajoutée sur cet appareil.");
-});
+
 function saveProfile(){
  localStorage.setItem("gs_profile",document.getElementById("profileName").value);
  localStorage.setItem("gs_profile_school",document.getElementById("profileSchool").value);
