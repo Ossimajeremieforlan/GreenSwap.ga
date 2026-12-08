@@ -587,7 +587,7 @@ boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "paym
     alert("Annonce publiée sur GreenSwap !");
     showPage("home");
   } catch (error) {
-    alert("Publication impossible : " + error.message);
+  window.gsPublishing = false;  alert("Publication impossible : " + error.message);
   }
 }, true);
 
