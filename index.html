@@ -483,6 +483,8 @@ publishForm.addEventListener("submit", async e => {
       school: document.getElementById("pSchool").value.trim() || "Gabon",
       description: document.getElementById("pDescription").value.trim(),
       sellerUid: user.uid,
+     boostPlan: document.getElementById("pBoost").value,
+boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "payment_pending",
       createdAt: serverTimestamp()
     });
 
