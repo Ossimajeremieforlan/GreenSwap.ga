@@ -54,7 +54,16 @@ label{font-size:14px;font-weight:bold}
 .bottom .ico{font-size:24px}
 .notice{background:#fff6df;padding:12px;border-radius:10px;color:#745b25;font-size:13px;line-height:1.5}
 @media(max-width:390px){.product-icon{width:80px;min-width:80px;height:90px}.listing{gap:10px;padding:12px}.product-info h3{font-size:14px}.price{font-size:19px}.boost{font-size:10px}}
-</style>
+#gsToast{
+  position:fixed;top:105px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 32px);max-width:420px;
+  padding:15px 18px;border-radius:14px;
+  background:#087c5a;color:white;font-weight:bold;
+  box-shadow:0 5px 20px #0003;z-index:9999;
+  display:none;text-align:center;
+}
+#gsToast.warning{background:#f5c542;color:#493900}
+#gsToast.error{background:#c94343;color:white}</style>
 </head>
 <body>
 
