@@ -209,11 +209,7 @@ label{font-size:14px;font-weight:bold}
 </div>
 
 <script>
-const initial=[
- {name:"Calcul scientifique - Manuel 3e éd.",category:"Livres",school:"UOB · Libreville",price:5000,icon:"📗"},
- {name:"Calculatrice Casio FX-991",category:"Fournitures",school:"USTM · Franceville",price:12000,icon:"🧮"}
-];
-let listings=JSON.parse(localStorage.getItem("gs_products")||"null")||initial;
+let listings = [];
 let proposals=JSON.parse(localStorage.getItem("gs_schools")||"[]");
 let activeFilter="Tous";
 
