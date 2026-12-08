@@ -259,7 +259,18 @@ label{font-size:14px;font-weight:bold}
 <script>
 let listings = [];
 let proposals=JSON.parse(localStorage.getItem("gs_schools")||"[]");
-let activeFilter="Tous";
+let activeFilter="Tous";let gsToastTimer;
+
+window.showGSNotification = function(message,type="success"){
+  const toast=document.getElementById("gsToast");
+  toast.textContent=message;
+  toast.className=type;
+  toast.style.display="block";
+  clearTimeout(gsToastTimer);
+  gsToastTimer=setTimeout(()=>{
+    toast.style.display="none";
+  },3500);
+};
 
 function persist(){
  localStorage.setItem("gs_products",JSON.stringify(listings));
