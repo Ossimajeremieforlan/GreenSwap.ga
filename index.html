@@ -260,9 +260,8 @@ label{font-size:14px;font-weight:bold}
 let listings = [];
 let proposals=JSON.parse(localStorage.getItem("gs_schools")||"[]");
 let activeFilter="Tous";let gsToastTimer;
-window.showGSNotification = function(message,type="success"){ window.alert = function(message){
-  window.showGSNotification(message,"success");
-};
+
+window.showGSNotification = function(message,type="success"){
   const toast=document.getElementById("gsToast");
   toast.textContent=message;
   toast.className=type;
@@ -271,6 +270,10 @@ window.showGSNotification = function(message,type="success"){ window.alert = fun
   gsToastTimer=setTimeout(()=>{
     toast.style.display="none";
   },3500);
+};
+
+window.alert = function(message){
+  window.showGSNotification(message,"success");
 };
 
 function persist(){
