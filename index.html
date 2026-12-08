@@ -446,13 +446,19 @@ window.renderListings = function() {
     String(p.school || "").toLowerCase().includes(q)
   );
 
-  const html = result.map(p => `
+    const html = result.map(p => `
     <article class="listing">
       <div class="product-icon">📦</div>
       <div class="product-info">
         <h3>${safe(p.name)}</h3>
         <div class="school">▦ ${safe(p.school || "Gabon")}</div>
         <div class="price">${Number(p.price || 0).toLocaleString("fr-FR")} FCFA</div>
+        ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
+          <button class="action" onclick="deleteMyListing('${p.id}')"
+            style="background:#dc3545;margin-top:10px">
+            🗑️ Supprimer mon annonce
+          </button>
+        ` : ""}
       </div>
     </article>
   `).join("");
