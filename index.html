@@ -82,7 +82,14 @@ label{font-size:14px;font-weight:bold}
 .gs-confirm-no{background:#f5d45c;color:#493900}</style>
 </head>
 <body>
-<div id="gsToast" role="status"></div>
+<div id="gsConfirm">
+  <div class="gs-confirm-box">
+    <h3>🌿 GreenSwap</h3>
+    <p id="gsConfirmMessage">Veux-tu vraiment supprimer cette annonce ?</p>
+    <button class="gs-confirm-no" onclick="resolveGSConfirm(false)">Annuler</button>
+    <button class="gs-confirm-yes" onclick="resolveGSConfirm(true)">Confirmer</button>
+  </div>
+</div>
 <header>
  <div class="brand"><span>🌿</span> GREEN SWAP GABON</div>
  <div style="display:flex;gap:18px;align-items:center">
