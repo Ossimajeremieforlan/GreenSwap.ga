@@ -567,9 +567,8 @@ ${p.boostPlan && p.boostPlan !== "none" ? `
     · Paiement en attente
   </div>
 ` : ""}
-        ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
+                ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
           <button class="action" onclick="deleteMyListing('${p.id}')"
-              ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
           <button class="action" onclick="deleteMyListing('${p.id}')"
             style="background:#dc3545;margin-top:10px">
             🗑️ Supprimer mon annonce
