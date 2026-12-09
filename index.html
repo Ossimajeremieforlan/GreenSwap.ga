@@ -655,7 +655,60 @@ onSnapshot(listingsQuery, snapshot => {
   console.error("Erreur Firestore :", error);
   alert("Erreur de chargement des annonces : " + error.message);
 });
+window.startGSConversation = async function(sellerUid, listingId, listingName) {
+  const user = auth.currentUser;
 
+  if (!user) {
+    alert("Connecte-toi pour contacter le vendeur.");
+    showPage("publish");
+    return;
+  }
+
+  if (user.uid === sellerUid) {
+    alert("Tu ne peux pas te contacter toi-même.");
+    return;
+  }
+
+  try {
+    const q = query(
+      collection(db, "conversations"),
+      where("participants", "array-contains", user.uid)
+    );
+
+    const results = await getDocs(q);
+
+    const existing = results.docs.find(d => {
+      const c = d.data();
+      return c.listingId === listingId &&
+        c.participants.includes(sellerUid);
+    });
+
+    let conversationId;
+
+    if (existing) {
+      conversationId = existing.id;
+    } else {
+      const created = await addDoc(collection(db, "conversations"), {
+        participants: [user.uid, sellerUid],
+        createdBy: user.uid,
+        listingId: listingId,
+        listingName: listingName,
+        lastMessage: "",
+        lastMessageAt: serverTimestamp(),
+        lastSenderUid: user.uid,
+        createdAt: serverTimestamp()
+      });
+
+      conversationId = created.id;
+    }
+
+    showPage("messages");
+    window.openGSConversation(conversationId, listingName);
+
+  } catch (error) {
+    alert("Impossible d'ouvrir la conversation : " + error.message);
+  }
+};
 let gsConversationsStop = null;
 let gsMessagesStop = null;
 let gsActiveConversationId = null;
