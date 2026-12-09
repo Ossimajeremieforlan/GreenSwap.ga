@@ -544,10 +544,15 @@ function safe(value) {
 
 window.renderListings = function() {
   const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
-  const result = (window.gsCloudListings || []).filter(p =>
-    String(p.name || "").toLowerCase().includes(q) ||
-    String(p.school || "").toLowerCase().includes(q)
-  );
+    const result = (window.gsCloudListings || []).filter(p => {
+    const name = String(p.name || "").trim();
+    const price = Number(p.price);
+    return name.length > 0 &&
+      Number.isFinite(price) &&
+      price >= 0 &&
+      (name.toLowerCase().includes(q) ||
+       String(p.school || "").toLowerCase().includes(q));
+  });
 
     const html = result.map(p => `
     <article class="listing">
