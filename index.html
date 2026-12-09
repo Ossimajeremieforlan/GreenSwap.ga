@@ -374,7 +374,7 @@ function showPage(id,button){
  document.getElementById(id).classList.add("show");
  document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
- renderListings();
+ window.renderListings();
  window.scrollTo(0,0);
 }
 function escapeHTML(s){
