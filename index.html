@@ -237,12 +237,35 @@ label{font-size:14px;font-weight:bold}
 </section>
 
 <section id="messages" class="page">
- <h2>💬 Messages</h2>
- <div class="panel">
-  <p>Ta messagerie GreenSwap apparaîtra ici.</p>
-  <p class="muted">La messagerie entre acheteurs et vendeurs nécessite encore une base de données et une authentification.</p>
- </div>
-  </section>
+  <h2>💬 Messagerie GreenSwap</h2>
+
+  <div class="panel" id="gsMessagesPanel">
+    <div id="gsConversationList">
+      <p class="muted">Chargement de tes conversations...</p>
+    </div>
+
+    <div id="gsChatArea" style="display:none;">
+      <button type="button" id="gsBackToConversations">
+        ← Retour aux conversations
+      </button>
+
+      <h3 id="gsChatTitle">Conversation</h3>
+
+      <div id="gsMessageList"
+           style="height:300px; overflow-y:auto; padding:10px;">
+      </div>
+
+      <form id="gsMessageForm">
+        <textarea id="gsMessageInput"
+          placeholder="Écris ton message..."
+          maxlength="2000"
+          required></textarea>
+
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
 </section>
 
 <section id="profile" class="page">
