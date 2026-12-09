@@ -644,16 +644,20 @@ boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "paym
   }
 }, true);
 
-const listingsQuery = query(
-  collection(db, "listings"),
-  orderBy("createdAt", "desc")
-);
+const listingsQuery = collection(db, "listings");
 
 onSnapshot(listingsQuery, snapshot => {
   window.gsCloudListings = snapshot.docs.map(d => ({
     id: d.id,
     ...d.data()
   }));
+
+  window.gsCloudListings.sort((a, b) => {
+    const dateA = a.createdAt?.toMillis?.() || 0;
+    const dateB = b.createdAt?.toMillis?.() || 0;
+    return dateB - dateA;
+  });
+
   window.renderListings();
 }, error => {
   console.error("Erreur Firestore :", error);
