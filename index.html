@@ -569,12 +569,18 @@ ${p.boostPlan && p.boostPlan !== "none" ? `
 ` : ""}
         ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
           <button class="action" onclick="deleteMyListing('${p.id}')"
+              ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
+          <button class="action" onclick="deleteMyListing('${p.id}')"
             style="background:#dc3545;margin-top:10px">
             🗑️ Supprimer mon annonce
           </button>
+        ` : auth.currentUser ? `
+          <button class="action"
+            onclick="startGSConversation('${safe(p.sellerUid)}','${safe(p.id)}','${safe(p.name)}')"
+            style="background:#198754;margin-top:10px">
+            💬 Contacter le vendeur
+          </button>
         ` : ""}
-      </div>
-    </article>
   `).join("");
 
   document.getElementById("listingContainer").innerHTML =
