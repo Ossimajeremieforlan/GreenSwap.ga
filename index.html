@@ -656,7 +656,140 @@ onSnapshot(listingsQuery, snapshot => {
   alert("Erreur de chargement des annonces : " + error.message);
 });
 
-console.log("GreenSwap connecté à Firebase !");
+let gsConversationsStop = null;
+let gsMessagesStop = null;
+let gsActiveConversationId = null;
+
+function loadGSConversations(user) {
+  const q = query(
+    collection(db, "conversations"),
+    where("participants", "array-contains", user.uid)
+  );
+
+  gsConversationsStop = onSnapshot(q, snapshot => {
+    const list = document.getElementById("gsConversationList");
+    const conversations = snapshot.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    conversations.sort((a, b) =>
+      (b.lastMessageAt?.toMillis?.() || 0) -
+      (a.lastMessageAt?.toMillis?.() || 0)
+    );
+
+    list.innerHTML = conversations.length
+      ? conversations.map(c => `
+        <button class="action gs-open-chat"
+          data-id="${safe(c.id)}"
+          data-title="${safe(c.listingName || "Conversation")}"
+          style="display:block;width:100%;margin:8px 0;">
+          ${safe(c.listingName || "Conversation")}<br>
+          ${safe(c.lastMessage || "Ouvrir")}
+        </button>
+      `).join("")
+      : "<p>Aucune conversation pour le moment.</p>";
+
+    list.querySelectorAll(".gs-open-chat").forEach(button => {
+      button.addEventListener("click", () =>
+        window.openGSConversation(
+          button.dataset.id,
+          button.dataset.title
+        )
+      );
+    });
+  });
+}
+
+window.openGSConversation = function(id, title) {
+  gsActiveConversationId = id;
+
+  if (gsMessagesStop) gsMessagesStop();
+
+  document.getElementById("gsConversationList").style.display = "none";
+  document.getElementById("gsChatArea").style.display = "block";
+  document.getElementById("gsChatTitle").textContent = title;
+
+  const q = query(
+    collection(db, "conversations", id, "messages"),
+    orderBy("createdAt", "asc")
+  );
+
+  gsMessagesStop = onSnapshot(q, snapshot => {
+    const area = document.getElementById("gsMessageList");
+
+    area.innerHTML = snapshot.docs.map(d => {
+      const m = d.data();
+      const mine = m.senderUid === auth.currentUser?.uid;
+
+      return `
+        <p style="text-align:${mine ? "right" : "left"}">
+          <span style="background:${mine ? "#e3f5df" : "#f1f1f1"};
+            padding:9px;border-radius:10px;">
+            ${safe(m.text)}
+          </span>
+        </p>
+      `;
+    }).join("") || "<p>Écris le premier message.</p>";
+
+    area.scrollTop = area.scrollHeight;
+  });
+};
+
+document.getElementById("gsBackToConversations")
+.addEventListener("click", () => {
+  if (gsMessagesStop) gsMessagesStop();
+
+  document.getElementById("gsChatArea").style.display = "none";
+  document.getElementById("gsConversationList").style.display = "block";
+});
+
+document.getElementById("gsMessageForm")
+.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+  const input = document.getElementById("gsMessageInput");
+  const message = input.value.trim();
+
+  if (!user || !gsActiveConversationId || !message) return;
+
+  try {
+    await addDoc(
+      collection(db, "conversations", gsActiveConversationId, "messages"),
+      {
+        senderUid: user.uid,
+        text: message,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    await updateDoc(
+      doc(db, "conversations", gsActiveConversationId),
+      {
+        lastMessage: message,
+        lastMessageAt: serverTimestamp(),
+        lastSenderUid: user.uid
+      }
+    );
+
+    input.value = "";
+  } catch (error) {
+    alert("Erreur d'envoi : " + error.message);
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  if (gsConversationsStop) gsConversationsStop();
+
+  if (!user) {
+    document.getElementById("gsConversationList").textContent =
+      "Connecte-toi pour accéder à tes messages.";
+    return;
+  }
+
+  loadGSConversations(user);
+});console.log("GreenSwap connecté à Firebase !");
 </script>
 
 
