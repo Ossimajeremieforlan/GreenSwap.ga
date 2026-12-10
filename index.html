@@ -747,7 +747,16 @@ window.startGSConversation = async function(sellerUid, listingId, listingName, s
     return;
   }
 
-  try {
+      const buyerProfile = await getDoc(doc(db, "users", user.uid));
+    const buyerName = buyerProfile.exists()
+      ? buyerProfile.data().name
+      : "Utilisateur";
+
+    const participantNames = {
+      [user.uid]: buyerName,
+      [sellerUid]: sellerName || "Utilisateur"
+    };
+
     const q = query(
       collection(db, "conversations"),
       where("participants", "array-contains", user.uid)
@@ -765,9 +774,13 @@ window.startGSConversation = async function(sellerUid, listingId, listingName, s
 
     if (existing) {
       conversationId = existing.id;
+      await updateDoc(doc(db, "conversations", conversationId), {
+        participantNames: participantNames
+      });
     } else {
       const created = await addDoc(collection(db, "conversations"), {
         participants: [user.uid, sellerUid],
+        participantNames: participantNames,
         createdBy: user.uid,
         listingId: listingId,
         listingName: listingName,
@@ -778,6 +791,10 @@ window.startGSConversation = async function(sellerUid, listingId, listingName, s
       });
 
       conversationId = created.id;
+    }
+
+    showPage("messages");
+    window.openGSConversation(conversationId, sellerName || listingName);
     }
 
     showPage("messages");
