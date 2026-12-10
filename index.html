@@ -733,6 +733,7 @@ onSnapshot(listingsQuery, snapshot => {
   console.error("Erreur Firestore :", error);
   alert("Erreur de chargement des annonces : " + error.message);
 });
+
 window.startGSConversation = async function(sellerUid, listingId, listingName, sellerName) {
   const user = auth.currentUser;
 
@@ -747,7 +748,8 @@ window.startGSConversation = async function(sellerUid, listingId, listingName, s
     return;
   }
 
-      const buyerProfile = await getDoc(doc(db, "users", user.uid));
+  try {
+    const buyerProfile = await getDoc(doc(db, "users", user.uid));
     const buyerName = buyerProfile.exists()
       ? buyerProfile.data().name
       : "Utilisateur";
@@ -795,15 +797,12 @@ window.startGSConversation = async function(sellerUid, listingId, listingName, s
 
     showPage("messages");
     window.openGSConversation(conversationId, sellerName || listingName);
-    }
-
-    showPage("messages");
-    window.openGSConversation(conversationId, listingName);
 
   } catch (error) {
     alert("Impossible d'ouvrir la conversation : " + error.message);
   }
 };
+
 let gsConversationsStop = null;
 let gsMessagesStop = null;
 let gsActiveConversationId = null;
