@@ -119,25 +119,15 @@ label{font-size:14px;font-weight:bold}
 
 <main>
 <section id="home" class="page show">
- <div class="top-cards">
-  <div class="campus">
-   <b>📍 Campus sélectionné</b>
-   <strong id="currentCampus">Choisir mon établissement</strong>
-   <a onclick="showPage('campus')">Changer de campus</a>
-  </div>
-  <div class="publish" onclick="showPage('publish')">
-   <div class="plus">+</div>
-   Publier une annonce
-  </div>
- </div>
+ <div class="campus-bar" onclick="showPage('campus')">
+  <span>📍</span>
+  <strong id="currentCampus">Choisir mon établissement</strong>
+  <span>⌄</span>
+</div>
 
- <div class="subtitle">FILTRES RAPIDES</div>
- <div class="filters" style="margin-top:17px">
-  <button class="active" onclick="filterProducts('Tous',this)">Tous</button>
-  <button onclick="filterProducts('Livres',this)">Livres</button>
-  <button onclick="filterProducts('Fournitures',this)">Fournitures</button>
-  <button onclick="filterProducts('Services',this)">Services</button>
- </div>
+<input id="searchInput"
+  placeholder="Rechercher livres, calculatrice, matériel..."
+  oninput="window.renderListings()">
 
  <div class="heading">
   <h2>Annonces récentes</h2>
