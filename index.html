@@ -636,7 +636,7 @@ ${p.boostPlan && p.boostPlan !== "none" ? `
           </button>
         ` : auth.currentUser && p.sellerUid ? `
           <button class="action"
-            onclick="startGSConversation('${safe(p.sellerUid)}','${safe(p.id)}','${safe(p.name)}')"
+            onclick="startGSConversation('${safe(p.sellerUid)}','${safe(p.id)}','${safe(p.name)}','${safe(p.sellerName || "Utilisateur")}')"
             style="background:#198754;margin-top:10px">
             💬 Contacter le vendeur
           </button>
