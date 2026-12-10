@@ -106,7 +106,26 @@ label{font-size:14px;font-weight:bold}
   border:1px solid #ccc;border-radius:15px;
   background:#f7f7f7;padding:17px;
   margin:8px 0 20px;
-        }</style>
+        }.boost-section{margin-top:30px}
+.boost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.boost-card{
+  position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  min-height:145px;padding:12px 5px;
+  border:1px solid #ccc;border-radius:17px;background:#fafafa;
+  text-align:center;
+}
+.boost-card strong{font-size:23px;color:#17221d}
+.boost-card small{font-size:13px}
+.boost-card.popular{background:#e5f3df;border:2px solid #83bd8b}
+.popular-label{
+  position:absolute;top:-12px;background:#087c5a;
+  color:white;padding:4px 12px;border-radius:15px;font-size:12px
+}
+.boost-note{
+  text-align:center;background:#edf6e9;padding:10px;
+  border-radius:10px;font-size:13px;margin:14px 0;
+  }</style>
 </head>
 <body>
 <div id="gsConfirm">
