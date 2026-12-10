@@ -733,7 +733,7 @@ onSnapshot(listingsQuery, snapshot => {
   console.error("Erreur Firestore :", error);
   alert("Erreur de chargement des annonces : " + error.message);
 });
-window.startGSConversation = async function(sellerUid, listingId, listingName) {
+window.startGSConversation = async function(sellerUid, listingId, listingName, sellerName) {
   const user = auth.currentUser;
 
   if (!user) {
