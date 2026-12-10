@@ -687,7 +687,12 @@ window.gsPublishing = true;
     return;
   }
 
-  try {
+    try {
+    const sellerProfile = await getDoc(doc(db, "users", user.uid));
+    const sellerName = sellerProfile.exists()
+      ? sellerProfile.data().name
+      : "Utilisateur";
+
     await addDoc(collection(db, "listings"), {
       name: document.getElementById("pName").value.trim(),
       category: document.getElementById("pCategory").value,
@@ -695,8 +700,9 @@ window.gsPublishing = true;
       school: document.getElementById("pSchool").value.trim() || "Gabon",
       description: document.getElementById("pDescription").value.trim(),
       sellerUid: user.uid,
-     boostPlan: document.getElementById("pBoost").value,
-boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "payment_pending",
+      sellerName: sellerName,
+      boostPlan: document.getElementById("pBoost").value,
+      boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "payment_pending",
       createdAt: serverTimestamp()
     });
 
