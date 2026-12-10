@@ -813,6 +813,7 @@ function loadGSConversations(user) {
     where("participants", "array-contains", user.uid)
   );
 
+  
   gsConversationsStop = onSnapshot(q, snapshot => {
     const list = document.getElementById("gsConversationList");
     const conversations = snapshot.docs.map(d => ({
@@ -826,15 +827,20 @@ function loadGSConversations(user) {
     );
 
     list.innerHTML = conversations.length
-      ? conversations.map(c => `
-        <button class="action gs-open-chat"
-          data-id="${safe(c.id)}"
-          data-title="${safe(c.listingName || "Conversation")}"
-          style="display:block;width:100%;margin:8px 0;">
-          ${safe(c.listingName || "Conversation")}<br>
-          ${safe(c.lastMessage || "Ouvrir")}
-        </button>
-      `).join("")
+      ? conversations.map(c => {
+          const otherUid = c.participants.find(uid => uid !== user.uid);
+          const otherName = c.participantNames?.[otherUid] || "Utilisateur";
+
+          return `
+            <button class="action gs-open-chat"
+              data-id="${safe(c.id)}"
+              data-title="${safe(otherName)}"
+              style="display:block;width:100%;margin:8px 0;">
+              ${safe(otherName)}<br>
+              <small>${safe(c.listingName || "Article")} · ${safe(c.lastMessage || "Ouvrir")}</small>
+            </button>
+          `;
+        }).join("")
       : "<p>Aucune conversation pour le moment.</p>";
 
     list.querySelectorAll(".gs-open-chat").forEach(button => {
@@ -846,7 +852,7 @@ function loadGSConversations(user) {
       );
     });
   });
-}
+
 
 window.openGSConversation = function(id, title) {
   gsActiveConversationId = id;
