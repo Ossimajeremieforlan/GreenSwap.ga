@@ -472,16 +472,46 @@ function chooseCampus(){
  localStorage.setItem("gs_campus",v);
  alert("Campus sélectionné sur cet appareil.");
 }
-document.getElementById("currentCampus").textContent=localStorage.getItem("gs_campus")||"Choisir mon établissement";
+
 function getGPS(){
- let out=document.getElementById("gpsResult");
- if(!navigator.geolocation){out.textContent="GPS indisponible sur ce navigateur.";return;}
- out.textContent="Demande d'autorisation...";
+ const out=document.getElementById("gpsResult");
+ const mapLink=document.getElementById("gpsMapLink");
+ mapLink.hidden=true;
+
+ if(!window.isSecureContext){
+   out.textContent="Le GPS nécessite une connexion HTTPS.";
+   return;
+ }
+
+ if(!navigator.geolocation){
+   out.textContent="GPS indisponible sur ce navigateur.";
+   return;
+ }
+
+ out.textContent="Demande d'autorisation GPS...";
+
  navigator.geolocation.getCurrentPosition(
- p=>out.textContent="Position obtenue. Latitude : "+p.coords.latitude.toFixed(4)+", longitude : "+p.coords.longitude.toFixed(4)+".",
- ()=>out.textContent="Position indisponible ou autorisation refusée."
+   position=>{
+     const lat=position.coords.latitude;
+     const lon=position.coords.longitude;
+     const accuracy=Math.round(position.coords.accuracy);
+
+     out.textContent="Position détectée. Précision estimée : environ "+accuracy+" mètres. Ta position n'est pas enregistrée dans ton profil.";
+
+     mapLink.href="https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon;
+     mapLink.hidden=false;
+   },
+   error=>{
+     out.textContent=error.code===1
+       ? "Autorisation refusée. Autorise la localisation dans ton navigateur."
+       : error.code===2
+         ? "Position introuvable. Vérifie le GPS de ton téléphone."
+         : "Délai dépassé. Réessaie.";
+   },
+   {enableHighAccuracy:true,timeout:20000,maximumAge:0}
  );
 }
+
 document.getElementById("newSchoolForm").addEventListener("submit",e=>{
  e.preventDefault();
  proposals.push({name:document.getElementById("newSchool").value,city:document.getElementById("schoolCity").value});
