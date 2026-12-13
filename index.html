@@ -551,6 +551,41 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const ADMIN_UID = "I0Rigb2HRodqN1tJKIFGG1Ga6kt2";
+
+document.getElementById("newSchoolForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+  if (!user) {
+    document.getElementById("schoolMessage").textContent =
+      "Connecte-toi à ton compte pour proposer un établissement.";
+    return;
+  }
+
+  const name = document.getElementById("newSchool").value.trim();
+  const city = document.getElementById("schoolCity").value.trim();
+  const message = document.getElementById("schoolMessage");
+
+  if (!name || !city) return;
+
+  try {
+    await addDoc(collection(db, "schoolProposals"), {
+      name,
+      city,
+      userId: user.uid,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent =
+      "Proposition envoyée ! Elle est en attente de validation par l'administration.";
+    e.target.reset();
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+});
+
 const publishForm = document.getElementById("productForm");
 
 publishForm.insertAdjacentHTML("beforebegin", `
