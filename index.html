@@ -556,41 +556,60 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_UID = "I0Rigb2HRodqN1tJKIFGG1Ga6kt2";
+const ADMIN_UID = "I0Rigb2HRodqN1tJKIFGG1Ga6kt2"
+const schoolList = document.getElementById("campusOptions");
+let availableSchools = [];
+
+onSnapshot(collection(db, "schools"), snapshot => {
+  availableSchools = snapshot.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+
+  schoolList.innerHTML = availableSchools
+    .map(s => `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`)
+    .join("");
+});
 
 document.getElementById("newSchoolForm").addEventListener("submit", async e => {
   e.preventDefault();
 
   const user = auth.currentUser;
-  if (!user) {
-    document.getElementById("schoolMessage").textContent =
-      "Connecte-toi à ton compte pour proposer un établissement.";
-    return;
-  }
-
   const name = document.getElementById("newSchool").value.trim();
   const city = document.getElementById("schoolCity").value.trim();
   const message = document.getElementById("schoolMessage");
 
+  if (!user) {
+    message.textContent = "Connecte-toi pour ajouter un établissement.";
+    return;
+  }
+
   if (!name || !city) return;
 
+  const duplicate = availableSchools.some(s =>
+    s.name.toLowerCase() === name.toLowerCase() &&
+    s.city.toLowerCase() === city.toLowerCase()
+  );
+
+  if (duplicate) {
+    message.textContent = "Cet établissement existe déjà.";
+    return;
+  }
+
   try {
-        await addDoc(collection(db, "schools"), {
+    await addDoc(collection(db, "schools"), {
       name,
       city,
       userId: user.uid,
       createdAt: serverTimestamp()
     });
 
-    message.textContent =
-      "Établissement ajouté avec succès !";
-    e.target.reset();
+    message.textContent = "Établissement ajouté avec succès !";
     e.target.reset();
   } catch (error) {
-    message.textContent = "Erreur : " + error.message;
+    message.textContent = "Erreur lors de l'ajout.";
   }
 });
-
 const publishForm = document.getElementById("productForm");
 
 publishForm.insertAdjacentHTML("beforebegin", `
