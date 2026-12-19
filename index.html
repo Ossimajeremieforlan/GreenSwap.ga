@@ -585,7 +585,7 @@ onSnapshot(collection(db, "schools"), snapshot => {
     id: d.id,
     ...d.data()
   }));
-
+window.gsSchools = availableSchools;
   schoolList.innerHTML = availableSchools
     .map(s => `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`)
     .join("");
