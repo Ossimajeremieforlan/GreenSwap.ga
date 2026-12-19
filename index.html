@@ -298,30 +298,32 @@ placeholder="Rechercher ton établissement">
 </section>
 
 <section id="messages" class="page">
-  <h2>💬 Messagerie GreenSwap</h2>
-
   <div class="panel" id="gsMessagesPanel">
     <div id="gsConversationList">
-      <p class="muted">Chargement de tes conversations...</p>
+      <p class="muted">Chargement...</p>
     </div>
 
     <div id="gsChatArea" style="display:none;">
-      <button type="button" id="gsBackToConversations">
-        ← Retour aux conversations
-      </button>
-
-      <h3 id="gsChatTitle">Conversation</h3>
-
-      <div id="gsMessageList"
-           style="height:300px; overflow-y:auto; padding:10px;">
+      <div class="gs-chat-header">
+        <button type="button" id="gsBackToConversations">←</button>
+        <div class="gs-avatar" id="gsChatAvatar">G</div>
+        <h3 id="gsChatTitle">Utilisateur</h3>
       </div>
 
-      <form id="gsMessageForm">
-        <textarea id="gsMessageInput"
-          placeholder="Écris ton message..."
-          maxlength="2000"
-          required></textarea>
+      <div id="gsMessageList" class="gs-message-list"></div>
 
+      <div class="gs-composer">
+        <textarea id="gsMessageInput"
+          placeholder="Écris un message..."
+          maxlength="2000"></textarea>
+        <button type="button" id="gsRecordVoice">🎙️</button>
+        <button type="submit" form="gsMessageForm">➤</button>
+      </div>
+
+      <p id="gsVoiceStatus" class="muted"></p>
+      <audio id="gsVoicePreview" controls style="display:none;width:100%"></audio>
+
+      <form id="gsMessageForm" style="display:none">
         <button type="submit">Envoyer</button>
       </form>
     </div>
