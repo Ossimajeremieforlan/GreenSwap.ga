@@ -538,10 +538,11 @@ function getGPS(){
 }
 
 
- localStorage.setItem("gs_profile",document.getElementById("profileName").value);function saveProfile(){
- localStorage.setItem("gs_profile_school",document.getElementById("profileSchool").value);
- alert("Profil enregistré sur cet appareil.");
-}
+ function saveProfile(){
+  localStorage.setItem("gs_profile",document.getElementById("profileName").value);
+  localStorage.setItem("gs_profile_school",document.getElementById("profileSchool").value);
+  alert("Profil enregistré sur cet appareil.");
+ }
 document.getElementById("profileName").value=localStorage.getItem("gs_profile")||"";
 document.getElementById("profileSchool").value=localStorage.getItem("gs_profile_school")||"";
 function vipRequest(plan){
