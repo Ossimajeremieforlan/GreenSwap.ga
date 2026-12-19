@@ -239,7 +239,9 @@ label{font-size:14px;font-weight:bold}
  <h2>📍 Campus & GPS</h2>
  <div class="panel">
   <label>Rechercher ton établissement</label>
-  <input id="campusInput" placeholder="Nom de ton école ou université">
+  <input id="campusInput" list="campusOptions"
+placeholder="Rechercher ton établissement">
+<datalist id="campusOptions"></datalist>
   <button class="action" onclick="chooseCampus()">Sélectionner cet établissement</button>
   <hr>
   <button class="action" onclick="getGPS()">Activer ma localisation GPS</button>
