@@ -471,11 +471,31 @@ function filterProducts(cat,btn){
  renderListings();
 }
 function chooseCampus(){
- let v=document.getElementById("campusInput").value.trim();
- if(!v)return alert("Entre le nom de ton établissement.");
- document.getElementById("currentCampus").textContent=v;
- localStorage.setItem("gs_campus",v);
- alert("Campus sélectionné sur cet appareil.");
+  const value = document.getElementById("campusInput").value.trim();
+
+  if (!value) {
+    alert("Choisis un établissement.");
+    return;
+  }
+
+  const school = window.gsSchools?.find(s =>
+    `${s.name} — ${s.city}`.toLowerCase() === value.toLowerCase()
+  );
+
+  if (!school) {
+    alert("Sélectionne un établissement présent dans la liste.");
+    return;
+  }
+
+  document.getElementById("currentCampus").textContent =
+    `${school.name} — ${school.city}`;
+
+  localStorage.setItem("gs_campus", `${school.name} — ${school.city}`);
+
+  document.getElementById("profileSchool").value =
+    `${school.name} — ${school.city}`;
+
+  alert("Établissement sélectionné !");
 }
 
 function getGPS(){
