@@ -573,16 +573,16 @@ document.getElementById("newSchoolForm").addEventListener("submit", async e => {
   if (!name || !city) return;
 
   try {
-    await addDoc(collection(db, "schoolProposals"), {
+        await addDoc(collection(db, "schools"), {
       name,
       city,
       userId: user.uid,
-      status: "pending",
       createdAt: serverTimestamp()
     });
 
     message.textContent =
-      "Proposition envoyée ! Elle est en attente de validation par l'administration.";
+      "Établissement ajouté avec succès !";
+    e.target.reset();
     e.target.reset();
   } catch (error) {
     message.textContent = "Erreur : " + error.message;
