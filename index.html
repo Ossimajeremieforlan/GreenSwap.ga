@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -158,7 +157,25 @@ label{font-size:14px;font-weight:bold}
 .gs-composer button{
  border:0;border-radius:50%;width:45px;height:45px;
  background:#087c5a;color:white;font-size:20px;
-  }</style>
+  }
+
+/* ---- Ajouts GreenSwap (corrections) ---- */
+[hidden]{display:none!important}
+#gsToast{top:20px}
+.badge{display:inline-block;margin:0 0 8px;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold;align-self:flex-start}
+.badge.boosted{background:#fff3c9;color:#806000;border:1px solid #e8c75b}
+.badge.pending{background:#eef2f0;color:#5f6d67;border:1px solid #d9e2dd}
+.desc{font-size:13px;color:#5f6d67;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}
+.btn-danger{background:#dc3545!important}
+.btn-green{background:#198754!important}
+.link-btn{background:none;border:0;color:#078360;font-weight:bold;padding:6px 0;cursor:pointer;font-size:14px}
+.school-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1ef}
+.school-row button{border:0;background:#dc3545;color:#fff;border-radius:8px;padding:8px 12px;font-weight:bold}
+.hint{background:#fff6df;padding:12px;border-radius:10px;color:#745b25;font-size:13px;line-height:1.5;margin-bottom:12px}
+.filters{margin:4px 0 12px}
+.profile-icon{min-width:48px;text-align:center;cursor:pointer}
+.gs-composer button:disabled,.action:disabled{opacity:.6}
+</style>
 </head>
 <body>
 <div id="gsConfirm">
@@ -170,30 +187,14 @@ label{font-size:14px;font-weight:bold}
   </div>
 </div>
 
-<div id="gsToast" style="
-  display:none;
-  position:fixed;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:99999;
-  background:#087c5a;
-  color:white;
-  padding:14px 22px;
-  border-radius:12px;
-  font-weight:bold;
-  text-align:center;
-  width:85%;
-  max-width:400px;
-  box-shadow:0 4px 15px #0003;
-"></div>
+<div id="gsToast" role="status"></div>
 
 <header class="gs-header">
   <div class="brand">
     <span class="brand-leaf">🌿</span>
     GREEN SWAP GABON
   </div>
-  <div class="profile-icon" onclick="showPage('profile')">GG</div>
+  <div class="profile-icon" id="headerAvatar" onclick="showPage('profile')">👤</div>
 </header>
 
 <main>
@@ -204,15 +205,21 @@ label{font-size:14px;font-weight:bold}
   <span>⌄</span>
 </div>
 
-<input id="searchInput"
-  placeholder="Rechercher livres, calculatrice, matériel..."
-  oninput="window.renderListings()">
+<input id="searchInput" placeholder="Rechercher livres, calculatrice, matériel...">
+
+ <div class="filters" id="categoryFilters">
+  <button type="button" class="active" data-cat="Tous">Tous</button>
+  <button type="button" data-cat="Livres">📚 Livres</button>
+  <button type="button" data-cat="Fournitures">✏️ Fournitures</button>
+  <button type="button" data-cat="Services">🛠️ Services</button>
+  <button type="button" data-cat="__campus">📍 Mon établissement</button>
+ </div>
 
  <div class="heading">
   <h2>Annonces récentes</h2>
   <a onclick="showPage('search')">Voir tout</a>
  </div>
- <div id="listingContainer"></div>
+ <div id="listingContainer"><p class="muted">Chargement des annonces…</p></div>
 <div class="boost-section">
   <h3>Formules Boost ✨</h3>
 
@@ -264,12 +271,11 @@ label{font-size:14px;font-weight:bold}
  <h2>📍 Campus & GPS</h2>
  <div class="panel">
   <label>Rechercher ton établissement</label>
-  <input id="campusInput" list="campusOptions"
-placeholder="Rechercher ton établissement">
-<datalist id="campusOptions"></datalist>
-  <button class="action" onclick="chooseCampus()">Sélectionner cet établissement</button>
+  <input id="campusInput" list="campusOptions" placeholder="Rechercher ton établissement" autocomplete="off">
+  <datalist id="campusOptions"></datalist>
+  <button class="action" type="button" onclick="chooseCampus()">Sélectionner cet établissement</button>
   <hr>
-  <button class="action" onclick="getGPS()">Activer ma localisation GPS</button>
+  <button class="action" type="button" onclick="getGPS()">Activer ma localisation GPS</button>
   <p id="gpsResult" class="muted">Ta position sera demandée uniquement lorsque tu actives le GPS.</p>
 <a id="gpsMapLink" class="action" href="#" target="_blank" rel="noopener" hidden style="display:block;text-align:center;text-decoration:none;margin-top:10px">Voir ma position sur la carte</a>
  </div>
@@ -277,9 +283,9 @@ placeholder="Rechercher ton établissement">
   <h3>Mon établissement n'est pas dans la liste ?</h3>
   <form id="newSchoolForm">
    <label>Nom de l'établissement</label>
-   <input id="newSchool" required placeholder="Nom de l'établissement">
+   <input id="newSchool" required maxlength="120" placeholder="Nom de l'établissement">
    <label>Ville</label>
-   <input id="schoolCity" required placeholder="Ville">
+   <input id="schoolCity" required maxlength="80" placeholder="Ville">
    <button class="action">Proposer un établissement</button>
   </form>
   <p id="schoolMessage" class="muted"></p>
@@ -288,24 +294,29 @@ placeholder="Rechercher ton établissement">
 
 <section id="search" class="page">
  <h2>Toutes les annonces</h2>
+ <button type="button" class="link-btn" id="resetFilters" hidden>✕ Réinitialiser la recherche et les filtres</button>
  <div id="searchResults"></div>
 </section>
 
 <section id="publish" class="page">
  <h2>＋ Publier une annonce</h2>
+ <div class="hint" id="publishLoginHint" hidden>
+  Connecte-toi pour publier une annonce.
+  <button type="button" class="link-btn" data-act="login">Se connecter / créer un compte</button>
+ </div>
  <div class="panel">
   <form id="productForm">
    <label>Nom de l'article</label>
-   <input id="pName" required placeholder="Nom du produit">
-   
+   <input id="pName" required minlength="3" maxlength="100" placeholder="Nom du produit">
+
    <select id="pCategory"><option>Livres</option><option>Fournitures</option><option>Services</option></select>
    <label>Prix en FCFA</label>
-   <input id="pPrice" type="number" min="0" required>
+   <input id="pPrice" type="number" min="0" max="10000000" step="1" inputmode="numeric" required>
    <label>Établissement</label>
-   <input id="pSchool" placeholder="Ton établissement">
+   <input id="pSchool" list="campusOptions" maxlength="120" placeholder="Ton établissement" autocomplete="off">
    <label>Description</label>
-   <textarea id="pDescription" placeholder="Description de ton article"></textarea>
-   
+   <textarea id="pDescription" maxlength="1000" placeholder="Description de ton article"></textarea>
+
    <label>🚀 Choisir un Boost (facultatif)</label>
    <select id="pBoost">
      <option value="none">Sans Boost — Gratuit</option>
@@ -314,15 +325,14 @@ placeholder="Rechercher ton établissement">
      <option value="15days">👑 Boost 15 jours — 2 000 FCFA</option>
    </select>
 
-   <button class="action" type="submit">Publier mon annonce</button>
-
-
+   <button class="action" type="submit" id="publishBtn">Publier mon annonce</button>
   </form>
-  <p class="muted">Prototype : les annonces sont conservées sur cet appareil uniquement. Une base de données sera connectée pour les rendre visibles à tous.</p>
+  <p class="muted">Ton annonce sera visible par tous les utilisateurs de GreenSwap. Un boost sera activé après paiement.</p>
  </div>
 </section>
 
 <section id="messages" class="page">
+  <h2>Messages</h2>
   <div class="panel" id="gsMessagesPanel">
     <div id="gsConversationList">
       <p class="muted">Chargement...</p>
@@ -330,265 +340,121 @@ placeholder="Rechercher ton établissement">
 
     <div id="gsChatArea" style="display:none;">
       <div class="gs-chat-header">
-        <button type="button" id="gsBackToConversations">←</button>
+        <button type="button" id="gsBackToConversations" aria-label="Retour">←</button>
         <div class="gs-avatar" id="gsChatAvatar">G</div>
         <h3 id="gsChatTitle">Utilisateur</h3>
       </div>
 
       <div id="gsMessageList" class="gs-message-list"></div>
 
-      <div class="gs-composer">
-        <textarea id="gsMessageInput"
+      <form id="gsMessageForm" class="gs-composer">
+        <textarea id="gsMessageInput" rows="1"
           placeholder="Écris un message..."
           maxlength="2000"></textarea>
-        <button type="button" id="gsRecordVoice">🎙️</button>
-        <button type="submit" form="gsMessageForm">➤</button>
-      </div>
-
-      <p id="gsVoiceStatus" class="muted"></p>
-      <audio id="gsVoicePreview" controls style="display:none;width:100%"></audio>
-
-      <form id="gsMessageForm" style="display:none">
-        <button type="submit">Envoyer</button>
+        <button type="submit" aria-label="Envoyer">➤</button>
       </form>
     </div>
   </div>
 </section>
 
-
 <section id="profile" class="page">
  <h2>Mon profil</h2>
- <div class="panel">
-  <label>Nom</label><input id="profileName" placeholder="Ton nom">
-  <label>Établissement</label><input id="profileSchool" placeholder="Ton établissement">
-  <button class="action" onclick="saveProfile()">Enregistrer</button>
+ <div class="panel" id="gsAccount">
+  <h3>Compte GreenSwap</h3>
+  <p id="gsStatus">Tu n'es pas connecté.</p>
+  <div id="gsGuestForms">
+   <form id="gsSignup">
+    <input id="gsName" placeholder="Ton nom" required maxlength="60" autocomplete="name">
+    <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required autocomplete="email">
+    <input id="gsPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" required autocomplete="new-password">
+    <button class="action">Créer mon compte</button>
+   </form>
+   <hr>
+   <form id="gsLogin">
+    <input id="gsLoginEmail" type="email" placeholder="Adresse e-mail" required autocomplete="email">
+    <input id="gsLoginPassword" type="password" placeholder="Mot de passe" required autocomplete="current-password">
+    <button class="action">Se connecter</button>
+    <button type="button" class="link-btn" id="gsReset">Mot de passe oublié ?</button>
+   </form>
+  </div>
+  <button class="action" id="gsLogout" type="button" hidden>Se déconnecter</button>
  </div>
+
+ <div class="panel" id="profileForm" hidden>
+  <label>Nom</label>
+  <input id="profileName" maxlength="60" placeholder="Ton nom">
+  <label>Établissement</label>
+  <input id="profileSchool" list="campusOptions" maxlength="120" placeholder="Ton établissement" autocomplete="off">
+  <button class="action" id="saveProfileBtn" type="button">Enregistrer</button>
+ </div>
+
  <div class="panel">
   <h3>⭐ Espace vendeur</h3>
   <p>VIP Starter : 1 500 FCFA/mois</p>
   <p>VIP Premium : 3 000 FCFA/mois</p>
   <p>Boosts : 500 FCFA / 48 h · 1 000 FCFA / 7 jours · 2 000 FCFA / 15 jours</p>
-  <button class="action" onclick="showPage('vip')">Voir les abonnements</button>
+  <button class="action" type="button" onclick="showPage('vip')">Voir les abonnements</button>
  </div>
  <div class="panel">
   <h3>📊 Mes statistiques</h3>
   <p>Annonces publiées : <strong id="myCount">0</strong></p>
   <p>Transactions enregistrées : 0</p>
-  <p class="muted">Les statistiques réelles seront disponibles après connexion de la base de données.</p>
+  <p class="muted">Les statistiques de transactions seront disponibles avec l'activation des paiements.</p>
  </div>
+ <button class="action" id="adminBtn" type="button" hidden onclick="showPage('admin')">Tableau de bord DG</button>
 </section>
 
 <section id="vip" class="page">
  <h2>⭐ Abonnements vendeurs</h2>
- <div class="panel"><h3>VIP Starter</h3><h2>1 500 FCFA/mois</h2><p>15 annonces, badge VIP et statistiques.</p><button class="action" onclick="vipRequest('Starter')">Choisir Starter</button></div>
- <div class="panel"><h3>VIP Premium</h3><h2>3 000 FCFA/mois</h2><p>40 annonces, statistiques avancées et mise en avant mensuelle.</p><button class="action" onclick="vipRequest('Premium')">Choisir Premium</button></div>
+ <div class="panel"><h3>VIP Starter</h3><h2>1 500 FCFA/mois</h2><p>15 annonces, badge VIP et statistiques.</p><button class="action" type="button" onclick="vipRequest('Starter')">Choisir Starter</button></div>
+ <div class="panel"><h3>VIP Premium</h3><h2>3 000 FCFA/mois</h2><p>40 annonces, statistiques avancées et mise en avant mensuelle.</p><button class="action" type="button" onclick="vipRequest('Premium')">Choisir Premium</button></div>
  <p id="vipMessage" class="muted"></p>
 </section>
 
 <section id="admin" class="page">
  <h2>Tableau de bord DG</h2>
  <div class="panel">
-  <h3>Statistiques de démonstration</h3>
-  <p>Annonces sur cet appareil : <strong id="adminCount">0</strong></p>
-  <p>Établissements proposés : <strong id="adminSchools">0</strong></p>
-  <p>Revenus vérifiés : <strong>0 FCFA</strong></p>
-  <h3>Gestion des établissements</h3>
-<div id="adminSchoolProposals">
-  Chargement des propositions...
-</div>
+  <p id="adminDenied" class="muted">Accès réservé à l'administrateur.</p>
+  <div id="adminContent" hidden>
+   <p>Annonces publiées : <strong id="adminCount">0</strong></p>
+   <p>Établissements : <strong id="adminSchools">0</strong></p>
+   <p>Revenus vérifiés : <strong>0 FCFA</strong></p>
+   <h3>Gestion des établissements</h3>
+   <div id="adminSchoolProposals"></div>
+  </div>
  </div>
 </section>
 </main>
 
 <div class="bottom">
-  <button class="active" onclick="showPage('home',this)">
+  <button class="active" data-page="home" onclick="showPage('home')">
     <span class="ico">⌂</span>Accueil
   </button>
-  <button onclick="showPage('search',this)">
+  <button data-page="search" onclick="showPage('search')">
     <span class="ico">☷</span>Annonces
   </button>
-  <button class="publish-nav" onclick="showPage('publish',this)">
+  <button class="publish-nav" data-page="publish" onclick="showPage('publish')">
     <span class="ico">＋</span>Publier
   </button>
-  <button onclick="showPage('messages',this)">
+  <button data-page="messages" onclick="showPage('messages')">
     <span class="ico">▣</span>Messages
   </button>
-  <button onclick="showPage('profile',this)">
+  <button data-page="profile" onclick="showPage('profile')">
     <span class="ico">●</span>Profil
   </button>
 </div>
-<script>
-let listings = [];
-let proposals=JSON.parse(localStorage.getItem("gs_schools")||"[]");
-let activeFilter="Tous";let gsToastTimer;
-
-window.showGSNotification = function(message,type="success"){
-  const toast=document.getElementById("gsToast");
-  toast.textContent=message;
-  toast.className=type;
-  toast.style.display="block";
-  clearTimeout(gsToastTimer);
-  gsToastTimer=setTimeout(()=>{
-    toast.style.display="none";
-  },3500);
-};
-
-window.alert = function(message){
-  window.showGSNotification(message,"success");
-};
-let gsConfirmResolver = null;
-
-window.showGSConfirm = function(message){
-  document.getElementById("gsConfirmMessage").textContent = message;
-  document.getElementById("gsConfirm").style.display = "flex";
-
-  return new Promise(resolve => {
-    gsConfirmResolver = resolve;
-  });
-};
-
-window.resolveGSConfirm = function(answer){
-  document.getElementById("gsConfirm").style.display = "none";
-
-  if(gsConfirmResolver){
-    gsConfirmResolver(answer);
-    gsConfirmResolver = null;
-  }
-};
-function persist(){
- localStorage.setItem("gs_products",JSON.stringify(listings));
- localStorage.setItem("gs_schools",JSON.stringify(proposals));
-}
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
- document.getElementById(id).classList.add("show");
- document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- window.renderListings();
- window.scrollTo(0,0);
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function card(p){
- return `<article class="listing">
- <div class="product-icon">${p.icon||"📦"}</div>
- <div class="product-info">
- <span class="boost">★ BOOST</span>
- <h3>${escapeHTML(p.name)}</h3>
- <div class="school">▦ ${escapeHTML(p.school||"Gabon")}</div>
- <div class="price">${Number(p.price).toLocaleString("fr-FR")} FCFA</div>
- <button class="boost-btn" onclick="showPage('vip')">Booster mon annonce</button>
- </div></article>`;
-}
-function renderListings(){
- let q=(document.getElementById("searchInput")?.value||"").toLowerCase();
- let result=listings.filter(p=>(activeFilter==="Tous"||p.category===activeFilter)&&
- (p.name.toLowerCase().includes(q)||p.school.toLowerCase().includes(q)));
- document.getElementById("listingContainer").innerHTML=result.map(card).join("")||"<p>Aucune annonce pour le moment.</p>";
- document.getElementById("searchResults").innerHTML=result.map(card).join("")||"<p>Aucun résultat.</p>";
- document.getElementById("myCount").textContent=listings.length;
- document.getElementById("adminCount").textContent=listings.length;
- document.getElementById("adminSchools").textContent=proposals.length;
-}
-function filterProducts(cat,btn){
- activeFilter=cat;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- renderListings();
-}
-function chooseCampus(){
-  const value = document.getElementById("campusInput").value.trim();
-
-  if (!value) {
-    alert("Choisis un établissement.");
-    return;
-  }
-
-  const school = window.gsSchools?.find(s =>
-    `${s.name} — ${s.city}`.toLowerCase() === value.toLowerCase()
-  );
-
-  if (!school) {
-    alert("Sélectionne un établissement présent dans la liste.");
-    return;
-  }
-
-  document.getElementById("currentCampus").textContent =
-    `${school.name} — ${school.city}`;
-
-  localStorage.setItem("gs_campus", `${school.name} — ${school.city}`);
-
-  document.getElementById("profileSchool").value =
-    `${school.name} — ${school.city}`;
-
-  alert("Établissement sélectionné !");
-}
-
-function getGPS(){
- const out=document.getElementById("gpsResult");
- const mapLink=document.getElementById("gpsMapLink");
- mapLink.hidden=true;
-
- if(!window.isSecureContext){
-   out.textContent="Le GPS nécessite une connexion HTTPS.";
-   return;
- }
-
- if(!navigator.geolocation){
-   out.textContent="GPS indisponible sur ce navigateur.";
-   return;
- }
-
- out.textContent="Demande d'autorisation GPS...";
-
- navigator.geolocation.getCurrentPosition(
-   position=>{
-     const lat=position.coords.latitude;
-     const lon=position.coords.longitude;
-     const accuracy=Math.round(position.coords.accuracy);
-
-     out.textContent="Position détectée. Précision estimée : environ "+accuracy+" mètres. Ta position n'est pas enregistrée dans ton profil.";
-
-     mapLink.href="https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon;
-     mapLink.hidden=false;
-   },
-   error=>{
-     out.textContent=error.code===1
-       ? "Autorisation refusée. Autorise la localisation dans ton navigateur."
-       : error.code===2
-         ? "Position introuvable. Vérifie le GPS de ton téléphone."
-         : "Délai dépassé. Réessaie.";
-   },
-   {enableHighAccuracy:true,timeout:20000,maximumAge:0}
- );
-}
-
-
- function saveProfile(){
-  localStorage.setItem("gs_profile",document.getElementById("profileName").value);
-  localStorage.setItem("gs_profile_school",document.getElementById("profileSchool").value);
-  alert("Profil enregistré sur cet appareil.");
- }
-document.getElementById("profileName").value=localStorage.getItem("gs_profile")||"";
-document.getElementById("profileSchool").value=localStorage.getItem("gs_profile_school")||"";
-function vipRequest(plan){
- document.getElementById("vipMessage").textContent="Formule "+plan+" choisie. Le paiement réel doit être connecté à CinetPay avant activation.";
-}
-renderListings();
-</script>
- 
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
   getAuth, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signOut, onAuthStateChanged
+  signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-        getFirestore, doc, getDoc, setDoc, collection,
-    addDoc, getDocs, deleteDoc, updateDoc, onSnapshot,
-    query, orderBy, where, serverTimestamp
+  getFirestore, doc, getDoc, setDoc, collection,
+  addDoc, getDocs, deleteDoc, updateDoc, onSnapshot,
+  query, orderBy, limit, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -604,477 +470,677 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_UID = "I0Rigb2HRodqN1tJKIFGG1Ga6kt2"
-const schoolList = document.getElementById("campusOptions");
-let availableSchools = [];
+// L'UID admin n'est pas un secret : la vraie protection est dans firestore.rules.
+const ADMIN_UID = "I0Rigb2HRodqN1tJKIFGG1Ga6kt2";
 
-onSnapshot(collection(db, "schools"), snapshot => {
-  availableSchools = snapshot.docs.map(d => ({
-    id: d.id,
-    ...d.data()
-  }));
-window.gsSchools = availableSchools;
-  schoolList.innerHTML = availableSchools
-    .map(s => `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`)
-    .join("");
+/* ---------- Outils ---------- */
+const $ = id => document.getElementById(id);
+const safe = v => String(v ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").trim().toLowerCase();
+
+let toastTimer;
+function notify(message, type = "success") {
+  const t = $("gsToast");
+  t.textContent = message;
+  t.className = type;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = "none"; }, 4000);
+}
+
+let confirmResolver = null;
+window.showGSConfirm = message => {
+  $("gsConfirmMessage").textContent = message;
+  $("gsConfirm").style.display = "flex";
+  return new Promise(resolve => { confirmResolver = resolve; });
+};
+window.resolveGSConfirm = answer => {
+  $("gsConfirm").style.display = "none";
+  if (confirmResolver) { confirmResolver(answer); confirmResolver = null; }
+};
+
+const ERRORS = {
+  "auth/invalid-email": "Adresse e-mail invalide.",
+  "auth/user-not-found": "Aucun compte avec cet e-mail.",
+  "auth/wrong-password": "Mot de passe incorrect.",
+  "auth/invalid-credential": "E-mail ou mot de passe incorrect.",
+  "auth/email-already-in-use": "Cet e-mail a déjà un compte. Connecte-toi.",
+  "auth/weak-password": "Mot de passe trop faible (6 caractères minimum).",
+  "auth/network-request-failed": "Problème de connexion internet.",
+  "auth/too-many-requests": "Trop d'essais. Réessaie dans quelques minutes.",
+  "auth/missing-password": "Entre ton mot de passe.",
+  "permission-denied": "Action non autorisée.",
+  "unavailable": "Service indisponible. Vérifie ta connexion.",
+  "failed-precondition": "Configuration Firebase incomplète (index manquant)."
+};
+const errMsg = e => ERRORS[e?.code] || "Une erreur est survenue. Réessaie.";
+
+/* ---------- État ---------- */
+let currentUser = null;
+let currentProfile = null;
+let allListings = [];
+let allSchools = [];
+let listingsLoaded = false;
+let activeCategory = "Tous";
+let currentCampus = localStorage.getItem("gs_campus") || "";
+let currentPage = "home";
+let afterLoginPage = null;
+let publishing = false;
+let sending = false;
+let conversationsStop = null;
+let messagesStop = null;
+let activeConversationId = null;
+
+/* ---------- Navigation ---------- */
+window.showPage = function (id) {
+  currentPage = id;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("show"));
+  $(id).classList.add("show");
+  document.querySelectorAll(".bottom button").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === id));
+  renderAll();
+  window.scrollTo(0, 0);
+};
+
+function requireLogin(returnTo) {
+  afterLoginPage = returnTo || currentPage;
+  notify("Connecte-toi ou crée un compte d'abord.", "warning");
+  showPage("profile");
+}
+function goAfterLogin() {
+  if (afterLoginPage) {
+    const p = afterLoginPage;
+    afterLoginPage = null;
+    showPage(p);
+  }
+}
+
+/* ---------- Annonces ---------- */
+const CAT_ICON = { Livres: "📚", Fournitures: "✏️", Services: "🛠️" };
+const createdMs = p => p.createdAt?.toMillis?.() ?? Date.now();
+
+function isBoosted(p) {
+  if (p.boostStatus !== "active") return false;
+  const until = p.boostUntil?.toMillis?.();
+  return !until || until > Date.now();
+}
+
+function filteredListings() {
+  const q = norm($("searchInput").value);
+  return allListings.filter(p => {
+    const name = String(p.name || "").trim();
+    const price = Number(p.price);
+    if (!name || !Number.isFinite(price) || price < 0) return false;
+    if (activeCategory === "__campus") {
+      if (!currentCampus || norm(p.school) !== norm(currentCampus)) return false;
+    } else if (activeCategory !== "Tous" && p.category !== activeCategory) {
+      return false;
+    }
+    return !q || norm(name).includes(q) || norm(p.school).includes(q) ||
+      norm(p.description).includes(q);
+  }).sort((a, b) => (isBoosted(b) - isBoosted(a)) || (createdMs(b) - createdMs(a)));
+}
+
+function card(p) {
+  const mine = !!currentUser && currentUser.uid === p.sellerUid;
+  const boosted = isBoosted(p);
+  const pending = mine && p.boostPlan && p.boostPlan !== "none" && !boosted;
+  let action = "";
+  if (mine) {
+    action = `<button class="action btn-danger" data-act="delete" data-id="${safe(p.id)}">🗑️ Supprimer mon annonce</button>`;
+  } else if (p.sellerUid && currentUser) {
+    action = `<button class="action btn-green" data-act="contact" data-id="${safe(p.id)}">💬 Contacter le vendeur</button>`;
+  } else if (p.sellerUid) {
+    action = `<button class="action btn-green" data-act="login">Connecte-toi pour contacter</button>`;
+  }
+  return `<article class="listing">
+    <div class="product-icon">${CAT_ICON[p.category] || "📦"}</div>
+    <div class="product-info">
+      ${boosted ? '<span class="badge boosted">⭐ BOOST</span>' : ""}
+      ${pending ? '<span class="badge pending">⏳ Boost en attente de paiement</span>' : ""}
+      <h3>${safe(p.name)}</h3>
+      <div class="school">▦ ${safe(p.school || "Gabon")}</div>
+      ${p.description ? `<p class="desc">${safe(String(p.description).slice(0, 120))}</p>` : ""}
+      <div class="price">${Number(p.price).toLocaleString("fr-FR")} FCFA</div>
+      ${action}
+    </div></article>`;
+}
+
+function renderListings() {
+  const home = $("listingContainer");
+  const all = $("searchResults");
+  if (!listingsLoaded) {
+    home.innerHTML = all.innerHTML = '<p class="muted">Chargement des annonces…</p>';
+    return;
+  }
+  const result = filteredListings();
+  home.innerHTML = result.slice(0, 6).map(card).join("") || "<p>Aucune annonce pour le moment.</p>";
+  all.innerHTML = result.map(card).join("") || "<p>Aucun résultat.</p>";
+  $("resetFilters").hidden = !($("searchInput").value.trim() || activeCategory !== "Tous");
+}
+
+function renderStats() {
+  $("myCount").textContent = currentUser
+    ? allListings.filter(p => p.sellerUid === currentUser.uid).length : 0;
+  $("adminCount").textContent = allListings.length;
+  $("adminSchools").textContent = allSchools.length;
+}
+
+function renderAdmin() {
+  const isAdmin = currentUser?.uid === ADMIN_UID;
+  $("adminContent").hidden = !isAdmin;
+  $("adminDenied").hidden = isAdmin;
+  $("adminBtn").hidden = !isAdmin;
+  if (!isAdmin) return;
+  $("adminSchoolProposals").innerHTML = allSchools.length
+    ? allSchools.map(s => `<div class="school-row">
+        <span>${safe(s.name)} — ${safe(s.city)}</span>
+        <button type="button" data-act="delete-school" data-id="${safe(s.id)}">Supprimer</button>
+      </div>`).join("")
+    : '<p class="muted">Aucun établissement.</p>';
+}
+
+function renderAll() { renderListings(); renderStats(); renderAdmin(); }
+
+onSnapshot(
+  query(collection(db, "listings"), orderBy("createdAt", "desc"), limit(300)),
+  snapshot => {
+    allListings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    listingsLoaded = true;
+    renderAll();
+  },
+  error => {
+    console.error("Erreur Firestore :", error);
+    notify("Erreur de chargement des annonces : " + errMsg(error), "error");
+  }
+);
+
+$("searchInput").addEventListener("input", renderListings);
+
+$("categoryFilters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b) return;
+  if (b.dataset.cat === "__campus" && !currentCampus) {
+    notify("Choisis d'abord ton établissement.", "warning");
+    showPage("campus");
+    return;
+  }
+  activeCategory = b.dataset.cat;
+  document.querySelectorAll("#categoryFilters button").forEach(x =>
+    x.classList.toggle("active", x === b));
+  renderListings();
 });
 
-document.getElementById("newSchoolForm").addEventListener("submit", async e => {
+$("resetFilters").addEventListener("click", () => {
+  $("searchInput").value = "";
+  activeCategory = "Tous";
+  document.querySelectorAll("#categoryFilters button").forEach(x =>
+    x.classList.toggle("active", x.dataset.cat === "Tous"));
+  renderListings();
+});
+
+/* Boutons générés dynamiquement (aucun code n'est injecté dans le HTML) */
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const { act, id } = btn.dataset;
+  if (act === "delete") deleteListing(id);
+  else if (act === "contact") startConversation(id);
+  else if (act === "login") requireLogin(currentPage);
+  else if (act === "delete-school") deleteSchool(id);
+});
+
+async function deleteListing(id) {
+  const user = currentUser;
+  if (!user) { requireLogin(); return; }
+  const listing = allListings.find(p => p.id === id);
+  if (!listing || listing.sellerUid !== user.uid) {
+    notify("Tu ne peux supprimer que tes propres annonces.", "warning");
+    return;
+  }
+  if (!(await window.showGSConfirm("Veux-tu vraiment supprimer cette annonce ?"))) return;
+  try {
+    await deleteDoc(doc(db, "listings", id));
+    notify("Annonce supprimée avec succès !");
+  } catch (error) {
+    notify("Erreur lors de la suppression : " + errMsg(error), "error");
+  }
+}
+
+async function deleteSchool(id) {
+  if (currentUser?.uid !== ADMIN_UID) return;
+  const school = allSchools.find(s => s.id === id);
+  if (!school) return;
+  if (!(await window.showGSConfirm(`Supprimer « ${school.name} — ${school.city} » ?`))) return;
+  try {
+    await deleteDoc(doc(db, "schools", id));
+    notify("Établissement supprimé.");
+  } catch (error) {
+    notify("Erreur : " + errMsg(error), "error");
+  }
+}
+
+/* ---------- Publication ---------- */
+$("productForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (publishing) return;
+  const user = currentUser;
+  if (!user) { requireLogin("publish"); return; }
 
-  const user = auth.currentUser;
-  const name = document.getElementById("newSchool").value.trim();
-  const city = document.getElementById("schoolCity").value.trim();
-  const message = document.getElementById("schoolMessage");
-
-  if (!user) {
-    message.textContent = "Connecte-toi pour ajouter un établissement.";
+  const name = $("pName").value.trim();
+  const price = Number($("pPrice").value);
+  if (name.length < 3) { notify("Le nom de l'article doit faire au moins 3 caractères.", "warning"); return; }
+  if (!Number.isFinite(price) || price < 0 || price > 10000000) {
+    notify("Entre un prix valide en FCFA.", "warning");
     return;
   }
+  const boost = $("pBoost").value;
 
-  if (!name || !city) return;
-
-  const duplicate = availableSchools.some(s =>
-    s.name.toLowerCase() === name.toLowerCase() &&
-    s.city.toLowerCase() === city.toLowerCase()
-  );
-
-  if (duplicate) {
-    message.textContent = "Cet établissement existe déjà.";
-    return;
+  publishing = true;
+  $("publishBtn").disabled = true;
+  try {
+    await addDoc(collection(db, "listings"), {
+      name,
+      category: $("pCategory").value,
+      price: Math.round(price),
+      school: $("pSchool").value.trim() || "Gabon",
+      description: $("pDescription").value.trim(),
+      sellerUid: user.uid,
+      sellerName: currentName().slice(0, 60),
+      boostPlan: boost,
+      boostStatus: boost === "none" ? "none" : "payment_pending",
+      createdAt: serverTimestamp()
+    });
+    $("productForm").reset();
+    $("pSchool").value = currentCampus;
+    notify(boost === "none"
+      ? "Annonce publiée sur GreenSwap !"
+      : "Annonce publiée ! Le boost sera activé après paiement.");
+    showPage("home");
+  } catch (error) {
+    notify("Publication impossible : " + errMsg(error), "error");
+  } finally {
+    publishing = false;
+    $("publishBtn").disabled = false;
   }
+});
+
+/* ---------- Établissements & GPS ---------- */
+onSnapshot(collection(db, "schools"), snapshot => {
+  allSchools = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), "fr"));
+  $("campusOptions").innerHTML = allSchools
+    .map(s => `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`)
+    .join("");
+  renderStats();
+  renderAdmin();
+}, error => console.error("Erreur établissements :", error));
+
+function setCampus(label) {
+  currentCampus = label || "";
+  if (currentCampus) localStorage.setItem("gs_campus", currentCampus);
+  else localStorage.removeItem("gs_campus");
+  $("currentCampus").textContent = currentCampus || "Choisir mon établissement";
+}
+setCampus(currentCampus);
+
+window.chooseCampus = async function () {
+  const value = $("campusInput").value.trim();
+  if (!value) { notify("Choisis un établissement.", "warning"); return; }
+  const school = allSchools.find(s => norm(`${s.name} — ${s.city}`) === norm(value));
+  if (!school) { notify("Sélectionne un établissement présent dans la liste.", "warning"); return; }
+
+  const label = `${school.name} — ${school.city}`;
+  setCampus(label);
+  $("profileSchool").value = label;
+  if (!$("pSchool").value.trim()) $("pSchool").value = label;
+  if (currentUser) {
+    try {
+      await setDoc(doc(db, "users", currentUser.uid),
+        { school: label, updatedAt: serverTimestamp() }, { merge: true });
+      if (currentProfile) currentProfile.school = label;
+    } catch (error) { console.error(error); }
+  }
+  notify("Établissement sélectionné !");
+  showPage("home");
+};
+
+$("newSchoolForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const message = $("schoolMessage");
+  const user = currentUser;
+  const name = $("newSchool").value.trim();
+  const city = $("schoolCity").value.trim();
+
+  if (!user) { message.textContent = "Connecte-toi pour ajouter un établissement."; return; }
+  if (name.length < 2 || city.length < 2) { message.textContent = "Entre le nom et la ville."; return; }
+
+  const duplicate = allSchools.some(s =>
+    norm(s.name) === norm(name) && norm(s.city) === norm(city));
+  if (duplicate) { message.textContent = "Cet établissement existe déjà."; return; }
 
   try {
     await addDoc(collection(db, "schools"), {
-      name,
-      city,
-      userId: user.uid,
-      createdAt: serverTimestamp()
+      name, city, userId: user.uid, createdAt: serverTimestamp()
     });
-
     message.textContent = "Établissement ajouté avec succès !";
     e.target.reset();
   } catch (error) {
-    message.textContent = "Erreur lors de l'ajout.";
-  }
-});
-const publishForm = document.getElementById("productForm");
-
-publishForm.insertAdjacentHTML("beforebegin", `
-  <div class="panel" id="gsAccount">
-    <h3>Compte GreenSwap</h3>
-    <p id="gsStatus">Tu n'es pas connecté.</p>
-    <form id="gsSignup">
-      <input id="gsName" placeholder="Ton nom" required>
-      <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required>
-      <input id="gsPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" required>
-      <button class="action">Créer mon compte</button>
-    </form>
-    <hr>
-    <form id="gsLogin">
-      <input id="gsLoginEmail" type="email" placeholder="Adresse e-mail" required>
-      <input id="gsLoginPassword" type="password" placeholder="Mot de passe" required>
-      <button class="action">Se connecter</button>
-    </form>
-    <button class="action" id="gsLogout" type="button" hidden>Se déconnecter</button>
-  </div>
-`);
-
-document.getElementById("gsSignup").addEventListener("submit", async e => {
-  e.preventDefault();
-  try {
-    const name = document.getElementById("gsName").value.trim();
-    const email = document.getElementById("gsEmail").value.trim();
-    const password = document.getElementById("gsPassword").value;
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db, "users", result.user.uid), {
-      name, email, createdAt: serverTimestamp()
-    });
-    alert("Compte créé avec succès !");
-    e.target.reset();
-  } catch (error) {
-    alert("Erreur : " + error.message);
+    message.textContent = "Erreur lors de l'ajout : " + errMsg(error);
   }
 });
 
-document.getElementById("gsLogin").addEventListener("submit", async e => {
-  e.preventDefault();
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      document.getElementById("gsLoginEmail").value.trim(),
-      document.getElementById("gsLoginPassword").value
-    );
-    alert("Connexion réussie !");
-    e.target.reset();
-  } catch (error) {
-    alert("Erreur : " + error.message);
-  }
-});
+window.getGPS = function () {
+  const out = $("gpsResult");
+  const mapLink = $("gpsMapLink");
+  mapLink.hidden = true;
 
-document.getElementById("gsLogout").addEventListener("click", () => signOut(auth));
+  if (!window.isSecureContext) { out.textContent = "Le GPS nécessite une connexion HTTPS."; return; }
+  if (!navigator.geolocation) { out.textContent = "GPS indisponible sur ce navigateur."; return; }
 
-onAuthStateChanged(auth, user => {
-  window.gsCurrentUser = user;
-  document.getElementById("gsStatus").textContent =
-    user ? "Connecté : " + user.email : "Tu n'es pas connecté.";
-  document.getElementById("gsSignup").hidden = !!user;
-  document.getElementById("gsLogin").hidden = !!user;
-  document.getElementById("gsLogout").hidden = !user;
-});
-
-function safe(value) {
-  return String(value || "").replace(/[&<>"']/g, c =>
-    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+  out.textContent = "Demande d'autorisation GPS...";
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = Math.round(position.coords.accuracy);
+      out.textContent = "Position détectée. Précision estimée : environ " + accuracy +
+        " mètres. Ta position n'est pas enregistrée dans ton profil.";
+      mapLink.href = "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lon +
+        "#map=16/" + lat + "/" + lon;
+      mapLink.hidden = false;
+    },
+    error => {
+      out.textContent = error.code === 1
+        ? "Autorisation refusée. Autorise la localisation dans ton navigateur."
+        : error.code === 2
+          ? "Position introuvable. Vérifie le GPS de ton téléphone."
+          : "Délai dépassé. Réessaie.";
+    },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
   );
-}
-
-window.renderListings = function() {
-  const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
-    const result = (window.gsCloudListings || []).filter(p => {
-    const name = String(p.name || "").trim();
-    const price = Number(p.price);
-    return name.length > 0 &&
-      Number.isFinite(price) &&
-      price >= 0 &&
-      (name.toLowerCase().includes(q) ||
-       String(p.school || "").toLowerCase().includes(q));
-  });
-
-    const html = result.map(p => `
-    <article class="listing">
-      <div class="product-icon">📦</div>
-      <div class="product-info">
-        <h3>${safe(p.name)}</h3>
-        <div class="school">▦ ${safe(p.school || "Gabon")}</div>
-        <div class="price">${Number(p.price || 0).toLocaleString("fr-FR")} FCFA</div>
-
-${p.boostPlan && p.boostPlan !== "none" ? `
-  <div style="display:inline-block;margin-top:8px;padding:7px 10px;
-    background:#fff3c9;color:#806000;border:1px solid #e8c75b;
-    border-radius:8px;font-size:12px;font-weight:bold;">
-    ${p.boostPlan === "48h" ? "⭐ BOOST 48 HEURES" :
-      p.boostPlan === "7days" ? "🔥 BOOST 7 JOURS" :
-      p.boostPlan === "15days" ? "👑 BOOST 15 JOURS" : "🚀 BOOST"}
-    · Paiement en attente
-  </div>
-` : ""}
-                        ${auth.currentUser && auth.currentUser.uid === p.sellerUid ? `
-          <button class="action" onclick="deleteMyListing('${p.id}')"
-            style="background:#dc3545;margin-top:10px">
-            🗑️ Supprimer mon annonce
-          </button>
-        ` : auth.currentUser && p.sellerUid ? `
-          <button class="action"
-            onclick="startGSConversation('${safe(p.sellerUid)}','${safe(p.id)}','${safe(p.name)}','${safe(p.sellerName || "Utilisateur")}')"
-            style="background:#198754;margin-top:10px">
-            💬 Contacter le vendeur
-          </button>
-        ` : ""}
-      </div>
-    </article>
-  `).join("");
-
-  document.getElementById("listingContainer").innerHTML =
-    html || "<p>Aucune annonce pour le moment.</p>";
-  document.getElementById("searchResults").innerHTML =
-    html || "<p>Aucun résultat.</p>";
-  };
-window.deleteMyListing = async function(id) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    alert("Connecte-toi d'abord.");
-    return;
-  }
-
-  const listing = (window.gsCloudListings || []).find(p => p.id === id);
-
-  if (!listing || listing.sellerUid !== user.uid) {
-    alert("Tu ne peux supprimer que tes propres annonces.");
-    return;
-  }
-
-  if (!(await window.showGSConfirm("Veux-tu vraiment supprimer cette annonce ?"))) {
-  return;
-}
-
-try {
-  await deleteDoc(doc(db, "listings", id));
-  alert("Annonce supprimée avec succès !");
-  } catch (error) {
-    alert("Erreur lors de la suppression : " + error.message);
-  }
 };
-publishForm.addEventListener("submit", async e => {
+
+/* ---------- Compte & profil ---------- */
+const initials = name => {
+  const p = String(name || "").trim().split(/\s+/).filter(Boolean);
+  return ((p[0]?.[0] || "") + (p[1]?.[0] || "")).toUpperCase() || "👤";
+};
+function currentName() {
+  return currentProfile?.name || (currentUser?.email || "").split("@")[0] || "Utilisateur";
+}
+
+function renderAuth() {
+  const u = currentUser;
+  $("gsStatus").textContent = u ? "Connecté : " + u.email : "Tu n'es pas connecté.";
+  $("gsGuestForms").hidden = !!u;
+  $("gsLogout").hidden = !u;
+  $("profileForm").hidden = !u;
+  $("publishLoginHint").hidden = !!u;
+  $("headerAvatar").textContent = u ? initials(currentName()) : "👤";
+}
+
+function applyProfile() {
+  $("profileName").value = currentProfile?.name || "";
+  const school = currentProfile?.school || currentCampus || "";
+  $("profileSchool").value = school;
+  if (currentProfile?.school && !currentCampus) setCampus(currentProfile.school);
+  if (!$("pSchool").value.trim()) $("pSchool").value = currentCampus || school;
+  renderAuth();
+  renderAll();
+}
+
+$("gsSignup").addEventListener("submit", async e => {
   e.preventDefault();
-  e.stopImmediatePropagation();
-if (window.gsPublishing) return;
-window.gsPublishing = true;
-  const user = auth.currentUser;
-  if (!user) {
-    alert("Connecte-toi ou crée un compte avant de publier.");
-    return;
-  }
-
+  const name = $("gsName").value.trim();
+  const email = $("gsEmail").value.trim();
+  const password = $("gsPassword").value;
+  if (!name) { notify("Entre ton nom.", "warning"); return; }
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
     try {
-    const sellerProfile = await getDoc(doc(db, "users", user.uid));
-    const sellerName = sellerProfile.exists()
-      ? sellerProfile.data().name
-      : "Utilisateur";
-
-    await addDoc(collection(db, "listings"), {
-      name: document.getElementById("pName").value.trim(),
-      category: document.getElementById("pCategory").value,
-      price: Number(document.getElementById("pPrice").value),
-      school: document.getElementById("pSchool").value.trim() || "Gabon",
-      description: document.getElementById("pDescription").value.trim(),
-      sellerUid: user.uid,
-      sellerName: sellerName,
-      boostPlan: document.getElementById("pBoost").value,
-      boostStatus: document.getElementById("pBoost").value === "none" ? "none" : "payment_pending",
-      createdAt: serverTimestamp()
-    });
-
-    publishForm.reset();window.gsPublishing = false;
-    alert("Annonce publiée sur GreenSwap !");
-    showPage("home");
+      await setDoc(doc(db, "users", cred.user.uid), { name, email, createdAt: serverTimestamp() });
+      currentProfile = { name, email };
+    } catch (error) {
+      console.error(error);
+      notify("Compte créé, mais ton profil n'a pas pu être enregistré. Complète-le plus tard.", "warning");
+    }
+    applyProfile();
+    e.target.reset();
+    notify("Compte créé avec succès !");
+    goAfterLogin();
   } catch (error) {
-  window.gsPublishing = false;  alert("Publication impossible : " + error.message);
+    notify("Erreur : " + errMsg(error), "error");
   }
-}, true);
-
-const listingsQuery = collection(db, "listings");
-
-onSnapshot(listingsQuery, snapshot => {
-  window.gsCloudListings = snapshot.docs.map(d => ({
-    id: d.id,
-    ...d.data()
-  }));
-
-  window.gsCloudListings.sort((a, b) => {
-    const dateA = a.createdAt?.toMillis?.() || 0;
-    const dateB = b.createdAt?.toMillis?.() || 0;
-    return dateB - dateA;
-  });
-
-  window.renderListings();
-}, error => {
-  console.error("Erreur Firestore :", error);
-  alert("Erreur de chargement des annonces : " + error.message);
 });
 
-window.startGSConversation = async function(sellerUid, listingId, listingName, sellerName) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    alert("Connecte-toi pour contacter le vendeur.");
-    showPage("publish");
-    return;
+$("gsLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await signInWithEmailAndPassword(auth,
+      $("gsLoginEmail").value.trim(), $("gsLoginPassword").value);
+    e.target.reset();
+    notify("Connexion réussie !");
+    goAfterLogin();
+  } catch (error) {
+    notify("Erreur : " + errMsg(error), "error");
   }
+});
 
-  if (user.uid === sellerUid) {
-    alert("Tu ne peux pas te contacter toi-même.");
-    return;
+$("gsReset").addEventListener("click", async () => {
+  const email = $("gsLoginEmail").value.trim();
+  if (!email) { notify("Entre d'abord ton adresse e-mail dans le champ ci-dessus.", "warning"); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    notify("E-mail de réinitialisation envoyé. Pense à vérifier tes spams.");
+  } catch (error) {
+    notify("Erreur : " + errMsg(error), "error");
   }
+});
+
+$("gsLogout").addEventListener("click", async () => {
+  try { await signOut(auth); notify("Tu es déconnecté."); }
+  catch (error) { notify("Erreur : " + errMsg(error), "error"); }
+});
+
+$("saveProfileBtn").addEventListener("click", async () => {
+  if (!currentUser) { requireLogin("profile"); return; }
+  const name = $("profileName").value.trim();
+  const school = $("profileSchool").value.trim();
+  if (!name) { notify("Entre ton nom.", "warning"); return; }
+  try {
+    await setDoc(doc(db, "users", currentUser.uid),
+      { name, school, email: currentUser.email, updatedAt: serverTimestamp() },
+      { merge: true });
+    currentProfile = { ...(currentProfile || {}), name, school };
+    const match = allSchools.find(s => norm(`${s.name} — ${s.city}`) === norm(school));
+    if (match) setCampus(`${match.name} — ${match.city}`);
+    renderAuth();
+    renderAll();
+    notify("Profil enregistré !");
+  } catch (error) {
+    notify("Erreur : " + errMsg(error), "error");
+  }
+});
+
+window.vipRequest = function (plan) {
+  $("vipMessage").textContent =
+    "Formule " + plan + " choisie. Le paiement des abonnements sera bientôt disponible.";
+};
+
+/* ---------- Messagerie ---------- */
+function stopConversations() {
+  if (conversationsStop) { conversationsStop(); conversationsStop = null; }
+  if (messagesStop) { messagesStop(); messagesStop = null; }
+  activeConversationId = null;
+  $("gsChatArea").style.display = "none";
+  $("gsConversationList").style.display = "block";
+}
+
+function loadConversations(user) {
+  const q = query(collection(db, "conversations"),
+    where("participants", "array-contains", user.uid));
+
+  conversationsStop = onSnapshot(q, snapshot => {
+    const list = $("gsConversationList");
+    const conversations = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    conversations.sort((a, b) =>
+      (b.lastMessageAt?.toMillis?.() || 0) - (a.lastMessageAt?.toMillis?.() || 0));
+
+    list.innerHTML = conversations.length
+      ? conversations.map(c => {
+          const otherUid = (c.participants || []).find(uid => uid !== user.uid);
+          const otherName = c.participantNames?.[otherUid] || "Utilisateur";
+          return `<button class="action gs-open-chat" type="button"
+              data-id="${safe(c.id)}" data-title="${safe(otherName)}"
+              style="display:block;width:100%;margin:8px 0;">
+              ${safe(otherName)}<br>
+              <small>${safe(c.listingName || "Article")} · ${safe(c.lastMessage || "Ouvrir")}</small>
+            </button>`;
+        }).join("")
+      : "<p>Aucune conversation pour le moment. Contacte un vendeur depuis une annonce.</p>";
+
+    list.querySelectorAll(".gs-open-chat").forEach(button => {
+      button.addEventListener("click", () =>
+        openConversation(button.dataset.id, button.dataset.title));
+    });
+  }, error => {
+    console.error(error);
+    $("gsConversationList").textContent = "Impossible de charger tes messages : " + errMsg(error);
+  });
+}
+
+function openConversation(id, title) {
+  activeConversationId = id;
+  if (messagesStop) messagesStop();
+
+  $("gsConversationList").style.display = "none";
+  $("gsChatArea").style.display = "block";
+  $("gsChatTitle").textContent = title;
+  $("gsChatAvatar").textContent = initials(title) === "👤" ? "G" : initials(title);
+
+  const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
+  messagesStop = onSnapshot(q, snapshot => {
+    const area = $("gsMessageList");
+    area.innerHTML = snapshot.docs.map(d => {
+      const m = d.data();
+      const mine = m.senderUid === currentUser?.uid;
+      return `<p style="text-align:${mine ? "right" : "left"}">
+          <span style="background:${mine ? "#e3f5df" : "#f1f1f1"};padding:9px;border-radius:10px;display:inline-block;max-width:85%;overflow-wrap:anywhere;text-align:left">
+            ${safe(m.text)}
+          </span></p>`;
+    }).join("") || "<p>Écris le premier message.</p>";
+    area.scrollTop = area.scrollHeight;
+  }, error => {
+    console.error(error);
+    notify("Impossible de charger les messages : " + errMsg(error), "error");
+  });
+}
+
+async function startConversation(listingId) {
+  const user = currentUser;
+  if (!user) { requireLogin(); return; }
+  const p = allListings.find(x => x.id === listingId);
+  if (!p || !p.sellerUid) return;
+  if (p.sellerUid === user.uid) { notify("Tu ne peux pas te contacter toi-même.", "warning"); return; }
+
+  const sellerName = p.sellerName || "Utilisateur";
+  const participantNames = { [user.uid]: currentName(), [p.sellerUid]: sellerName };
 
   try {
-    const buyerProfile = await getDoc(doc(db, "users", user.uid));
-    const buyerName = buyerProfile.exists()
-      ? buyerProfile.data().name
-      : "Utilisateur";
-
-    const participantNames = {
-      [user.uid]: buyerName,
-      [sellerUid]: sellerName || "Utilisateur"
-    };
-
-    const q = query(
-      collection(db, "conversations"),
-      where("participants", "array-contains", user.uid)
-    );
-
-    const results = await getDocs(q);
-
+    const results = await getDocs(query(collection(db, "conversations"),
+      where("participants", "array-contains", user.uid)));
     const existing = results.docs.find(d => {
       const c = d.data();
-      return c.listingId === listingId &&
-        c.participants.includes(sellerUid);
+      return c.listingId === listingId && (c.participants || []).includes(p.sellerUid);
     });
 
     let conversationId;
-
     if (existing) {
       conversationId = existing.id;
-      await updateDoc(doc(db, "conversations", conversationId), {
-        participantNames: participantNames
-      });
+      if (existing.data().participantNames?.[user.uid] !== currentName()) {
+        await updateDoc(doc(db, "conversations", conversationId), { participantNames });
+      }
     } else {
       const created = await addDoc(collection(db, "conversations"), {
-        participants: [user.uid, sellerUid],
-        participantNames: participantNames,
+        participants: [user.uid, p.sellerUid],
+        participantNames,
         createdBy: user.uid,
-        listingId: listingId,
-        listingName: listingName,
+        listingId,
+        listingName: p.name,
         lastMessage: "",
         lastMessageAt: serverTimestamp(),
         lastSenderUid: user.uid,
         createdAt: serverTimestamp()
       });
-
       conversationId = created.id;
     }
-
     showPage("messages");
-    window.openGSConversation(conversationId, sellerName || listingName);
-
+    openConversation(conversationId, sellerName);
   } catch (error) {
-    alert("Impossible d'ouvrir la conversation : " + error.message);
+    notify("Impossible d'ouvrir la conversation : " + errMsg(error), "error");
   }
-};
+}
 
-let gsConversationsStop = null;
-let gsMessagesStop = null;
-let gsActiveConversationId = null;
-
-function loadGSConversations(user) {
-  const q = query(
-    collection(db, "conversations"),
-    where("participants", "array-contains", user.uid)
-  );
-
-  
-  gsConversationsStop = onSnapshot(q, snapshot => {
-    const list = document.getElementById("gsConversationList");
-    const conversations = snapshot.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    conversations.sort((a, b) =>
-      (b.lastMessageAt?.toMillis?.() || 0) -
-      (a.lastMessageAt?.toMillis?.() || 0)
-    );
-
-    list.innerHTML = conversations.length
-      ? conversations.map(c => {
-          const otherUid = c.participants.find(uid => uid !== user.uid);
-          const otherName = c.participantNames?.[otherUid] || "Utilisateur";
-
-          return `
-            <button class="action gs-open-chat"
-              data-id="${safe(c.id)}"
-              data-title="${safe(otherName)}"
-              style="display:block;width:100%;margin:8px 0;">
-              ${safe(otherName)}<br>
-              <small>${safe(c.listingName || "Article")} · ${safe(c.lastMessage || "Ouvrir")}</small>
-            </button>
-          `;
-        }).join("")
-      : "<p>Aucune conversation pour le moment.</p>";
-
-    list.querySelectorAll(".gs-open-chat").forEach(button => {
-      button.addEventListener("click", () =>
-        window.openGSConversation(
-          button.dataset.id,
-          button.dataset.title
-        )
-      );
-    });
-  });
-
-  }
-window.openGSConversation = function(id, title) {
-  gsActiveConversationId = id;
-
-  if (gsMessagesStop) gsMessagesStop();
-
-  document.getElementById("gsConversationList").style.display = "none";
-  document.getElementById("gsChatArea").style.display = "block";
-  document.getElementById("gsChatTitle").textContent = title;
-
-  const q = query(
-    collection(db, "conversations", id, "messages"),
-    orderBy("createdAt", "asc")
-  );
-
-  gsMessagesStop = onSnapshot(q, snapshot => {
-    const area = document.getElementById("gsMessageList");
-
-    area.innerHTML = snapshot.docs.map(d => {
-      const m = d.data();
-      const mine = m.senderUid === auth.currentUser?.uid;
-
-      return `
-        <p style="text-align:${mine ? "right" : "left"}">
-          <span style="background:${mine ? "#e3f5df" : "#f1f1f1"};
-            padding:9px;border-radius:10px;">
-            ${safe(m.text)}
-          </span>
-        </p>
-      `;
-    }).join("") || "<p>Écris le premier message.</p>";
-
-    area.scrollTop = area.scrollHeight;
-  });
-};
-
-document.getElementById("gsBackToConversations")
-.addEventListener("click", () => {
-  if (gsMessagesStop) gsMessagesStop();
-
-  document.getElementById("gsChatArea").style.display = "none";
-  document.getElementById("gsConversationList").style.display = "block";
+$("gsBackToConversations").addEventListener("click", () => {
+  if (messagesStop) { messagesStop(); messagesStop = null; }
+  activeConversationId = null;
+  $("gsChatArea").style.display = "none";
+  $("gsConversationList").style.display = "block";
 });
 
-document.getElementById("gsMessageForm")
-.addEventListener("submit", async e => {
+$("gsMessageForm").addEventListener("submit", async e => {
   e.preventDefault();
+  const user = currentUser;
+  const input = $("gsMessageInput");
+  const text = input.value.trim();
+  if (!user || !activeConversationId || !text || sending) return;
 
-  const user = auth.currentUser;
-  const input = document.getElementById("gsMessageInput");
-  const message = input.value.trim();
-
-  if (!user || !gsActiveConversationId || !message) return;
-
+  sending = true;
   try {
-    await addDoc(
-      collection(db, "conversations", gsActiveConversationId, "messages"),
-      {
-        senderUid: user.uid,
-        text: message,
-        createdAt: serverTimestamp()
-      }
-    );
-
-    await updateDoc(
-      doc(db, "conversations", gsActiveConversationId),
-      {
-        lastMessage: message,
-        lastMessageAt: serverTimestamp(),
-        lastSenderUid: user.uid
-      }
-    );
-
+    await addDoc(collection(db, "conversations", activeConversationId, "messages"), {
+      senderUid: user.uid, text, createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, "conversations", activeConversationId), {
+      lastMessage: text,
+      lastMessageAt: serverTimestamp(),
+      lastSenderUid: user.uid
+    });
     input.value = "";
   } catch (error) {
-    alert("Erreur d'envoi : " + error.message);
+    notify("Erreur d'envoi : " + errMsg(error), "error");
+  } finally {
+    sending = false;
   }
 });
 
-onAuthStateChanged(auth, user => {
-  if (gsConversationsStop) gsConversationsStop();
+/* ---------- Connexion / déconnexion ---------- */
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  currentProfile = null;
+  stopConversations();
+  renderAuth();
+  renderAll();
 
   if (!user) {
-    document.getElementById("gsConversationList").textContent =
-      "Connecte-toi pour accéder à tes messages.";
+    $("gsConversationList").innerHTML =
+      '<p>Connecte-toi pour accéder à tes messages.</p>' +
+      '<button class="action" type="button" data-act="login">Se connecter</button>';
     return;
   }
 
-  loadGSConversations(user);
-});console.log("GreenSwap connecté à Firebase !");
-</script>
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (currentUser?.uid === user.uid && snap.exists()) currentProfile = snap.data();
+  } catch (error) { console.error(error); }
 
+  if (currentUser?.uid === user.uid) {
+    applyProfile();
+    loadConversations(user);
+  }
+});
+</script>
 
 </body>
 </html>
