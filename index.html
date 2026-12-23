@@ -305,6 +305,71 @@ label{font-size:14px;font-weight:bold}
 .filters{margin:4px 0 12px}
 .profile-icon{min-width:48px;text-align:center;cursor:pointer}
 .gs-composer button:disabled,.action:disabled{opacity:.6}
+  /* ===== NOUVEAU DESIGN MESSAGERIE ===== */
+#gsMessagesPanel{
+  display:grid;
+  grid-template-columns:minmax(260px,35%) minmax(0,1fr);
+  gap:14px;
+  padding:14px;
+  background:#f5f8fc;
+  border:1px solid #e5eaf2;
+  border-radius:20px;
+  min-height:580px;
+}
+#gsConversationList{
+  background:#fff;
+  border:1px solid #e6ebf1;
+  border-radius:17px;
+  padding:12px;
+  min-width:0;
+}
+#gsChatArea{
+  min-width:0;
+  background:#fff;
+  border:1px solid #e6ebf1;
+  border-radius:17px;
+  padding:12px;
+}
+#gsMessagesPanel .gs-chat-header{
+  border-radius:14px;
+  background:#fff;
+  padding:12px;
+}
+#gsMessagesPanel .gs-message-list{
+  height:440px;
+  min-height:300px;
+  border-radius:16px;
+  background:#eef4ff;
+}
+#gsMessagesPanel .gs-composer{
+  padding:8px;
+  background:#fff;
+  border:1px solid #e2e9f0;
+  border-radius:18px;
+}
+#gsMessagesPanel .gs-composer textarea{
+  border:0;
+  outline:0;
+  box-shadow:none;
+}
+#gsMessagesPanel .gs-composer button{
+  flex:0 0 46px;
+}
+@media(max-width:760px){
+  #gsMessagesPanel{
+    display:block;
+    padding:8px;
+    min-height:0;
+  }
+  #gsConversationList,#gsChatArea{
+    padding:9px;
+    border-radius:14px;
+  }
+  #gsMessagesPanel .gs-message-list{
+    height:55vh;
+    min-height:280px;
+  }
+  }
 </style>
   
 <style>/* NOUVELLE IDENTITÉ VISUELLE GREENSWAP GABON */
