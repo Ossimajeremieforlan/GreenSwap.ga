@@ -1900,7 +1900,7 @@ function openConversation(id, title) {
   const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
   messagesStop = onSnapshot(q, snapshot => {
     const area = $("gsMessageList");
-        area.innerHTML = snapshot.docs.map(d => {
+            area.innerHTML = snapshot.docs.map(d => {
       const m = d.data();
       const mine = m.senderUid === currentUser?.uid;
       const date = m.createdAt?.toDate?.();
@@ -1912,9 +1912,45 @@ function openConversation(id, title) {
         <div class="gs-message-bubble">
           ${safe(m.text)}
           <span class="gs-message-time">${heure}</span>
+          ${mine ? `<button type="button"
+            class="gs-delete-message"
+            data-message-id="${safe(d.id)}"
+            style="display:block;margin-top:6px;margin-left:auto;border:0;background:transparent;color:#b42318;font-size:11px;cursor:pointer;">
+            Supprimer
+          </button>` : ""}
         </div>
       </div>`;
     }).join("") || "<p>Écris le premier message.</p>";
+
+    area.querySelectorAll(".gs-delete-message").forEach(button => {
+      button.addEventListener("click", async () => {
+        const messageId = button.dataset.messageId;
+        if (!confirm("Supprimer définitivement ce message ?")) return;
+
+        try {
+          await deleteDoc(doc(db, "conversations", activeConversationId,
+            "messages", messageId));
+
+          const remaining = await getDocs(query(
+            collection(db, "conversations", activeConversationId, "messages"),
+            orderBy("createdAt", "desc"),
+            limit(1)
+          ));
+
+          const last = remaining.docs[0];
+          await updateDoc(doc(db, "conversations", activeConversationId), {
+            lastMessage: last ? (last.data().text || "") : "",
+            lastMessageAt: last ? last.data().createdAt : serverTimestamp(),
+            lastSenderUid: last ? last.data().senderUid : ""
+          });
+
+          notify("Message supprimé.");
+        } catch (error) {
+          notify("Suppression impossible : " + errMsg(error), "error");
+        }
+      });
+    });
+
     area.scrollTop = area.scrollHeight;
   }, error => {
     console.error(error);
