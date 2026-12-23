@@ -1941,6 +1941,7 @@ function stopConversations() {
   $("gsConversationList").style.display = "block";
 }
 
+
 function loadConversations(user) {
   const q = query(collection(db, "conversations"),
     where("participants", "array-contains", user.uid));
@@ -1948,14 +1949,17 @@ function loadConversations(user) {
   conversationsStop = onSnapshot(q, snapshot => {
     const list = $("gsConversationList");
     const conversations = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    conversations.sort((a, b) =>
-      (b.lastMessageAt?.toMillis?.() || 0) - (a.lastMessageAt?.toMillis?.() || 0));
 
-        list.innerHTML = conversations.length
+    conversations.sort((a, b) =>
+      (b.lastMessageAt?.toMillis?.() || 0) -
+      (a.lastMessageAt?.toMillis?.() || 0));
+
+    list.innerHTML = conversations.length
       ? conversations.map(c => {
           const otherUid = (c.participants || []).find(uid => uid !== user.uid);
           const otherName = c.participantNames?.[otherUid] || "Utilisateur";
           const avatar = initials(otherName);
+
           return `<button class="action gs-open-chat" type="button"
               data-id="${safe(c.id)}" data-title="${safe(otherName)}">
               <span class="gs-conv-avatar">${safe(avatar)}</span>
@@ -1974,38 +1978,44 @@ function loadConversations(user) {
       button.addEventListener("click", () =>
         openConversation(button.dataset.id, button.dataset.title));
     });
+
   }, error => {
     console.error(error);
-    $("gsConversationList").textContent = "Impossible de charger tes messages : " + errMsg(error);
+    $("gsConversationList").textContent =
+      "Impossible de charger tes messages : " + errMsg(error);
   });
+}
+
 function openConversation(id, title) {
   activeConversationId = id;
+
   if (messagesStop) messagesStop();
 
   $("gsMessagesPanel").classList.add("gs-chat-open");
   $("gsConversationList").style.display = "none";
   $("gsChatArea").style.display = "block";
   $("gsChatTitle").textContent = title;
-  $("gsChatAvatar").textContent = initials(title) === "👤" ? "G" : initials(title);
+  $("gsChatAvatar").textContent =
+    initials(title) === "👤" ? "G" : initials(title);
 
-  const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
+  const q = query(
+    collection(db, "conversations", id, "messages"),
+    orderBy("createdAt", "asc")
+  );
+
   messagesStop = onSnapshot(q, snapshot => {
     const area = $("gsMessageList");
 
-  $("gsConversationList").style.display = "none";
-  $("gsChatArea").style.display = "block";
-  $("gsChatTitle").textContent = title;
-  $("gsChatAvatar").textContent = initials(title) === "👤" ? "G" : initials(title);
-
-  const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
-  messagesStop = onSnapshot(q, snapshot => {
-    const area = $("gsMessageList");
-            area.innerHTML = snapshot.docs.map(d => {
+    area.innerHTML = snapshot.docs.map(d => {
       const m = d.data();
       const mine = m.senderUid === currentUser?.uid;
       const date = m.createdAt?.toDate?.();
+
       const heure = date
-        ? date.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
+        ? date.toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit"
+          })
         : "";
 
       return `<div class="gs-message-row ${mine ? "mine" : "theirs"}">
@@ -2025,6 +2035,7 @@ function openConversation(id, title) {
     area.querySelectorAll(".gs-delete-message").forEach(button => {
       button.addEventListener("click", async () => {
         const messageId = button.dataset.messageId;
+
         if (!confirm("Supprimer définitivement ce message ?")) return;
 
         try {
@@ -2038,6 +2049,7 @@ function openConversation(id, title) {
           ));
 
           const last = remaining.docs[0];
+
           await updateDoc(doc(db, "conversations", activeConversationId), {
             lastMessage: last ? (last.data().text || "") : "",
             lastMessageAt: last ? last.data().createdAt : serverTimestamp(),
@@ -2052,6 +2064,7 @@ function openConversation(id, title) {
     });
 
     area.scrollTop = area.scrollHeight;
+
   }, error => {
     console.error(error);
     notify("Impossible de charger les messages : " + errMsg(error), "error");
