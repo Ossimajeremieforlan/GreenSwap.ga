@@ -219,7 +219,76 @@ label{font-size:14px;font-weight:bold}
  border:0;border-radius:50%;width:45px;height:45px;
  background:#087c5a;color:white;font-size:20px;
   }
-
+/* ---- Messagerie GreenSwap modernisée ---- */
+.gs-open-chat{
+  display:flex!important;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  margin:9px 0!important;
+  padding:14px!important;
+  text-align:left;
+  border:1px solid #e5eee8!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  color:#17211d!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.04);
+}
+.gs-open-chat:active{transform:scale(.99)}
+.gs-conv-avatar{
+  flex:0 0 43px;
+  width:43px;height:43px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#087c5a;color:#fff;
+  font-weight:800;
+}
+.gs-conv-info{min-width:0;flex:1}
+.gs-conv-name{display:block;font-weight:800;margin-bottom:4px}
+.gs-conv-preview{
+  display:block;
+  color:#64736b;
+  font-size:12px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.gs-message-row{
+  display:flex;
+  margin:9px 0;
+}
+.gs-message-row.mine{justify-content:flex-end}
+.gs-message-row.theirs{justify-content:flex-start}
+.gs-message-bubble{
+  max-width:82%;
+  padding:11px 14px;
+  border-radius:16px;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+  box-shadow:0 2px 5px rgba(0,0,0,.04);
+}
+.gs-message-row.mine .gs-message-bubble{
+  background:#dff3e5;
+  color:#164b32;
+  border-bottom-right-radius:4px;
+}
+.gs-message-row.theirs .gs-message-bubble{
+  background:#fff;
+  color:#26352d;
+  border:1px solid #e8eee9;
+  border-bottom-left-radius:4px;
+}
+.gs-message-time{
+  display:block;
+  margin-top:5px;
+  font-size:10px;
+  opacity:.65;
+  text-align:right;
+}
+.gs-message-list{
+  background:#f2f7f3;
+  border:1px solid #e5eee8;
+                      }
 /* ---- Ajouts GreenSwap (corrections) ---- */
 [hidden]{display:none!important}
 #gsToast{top:20px}
