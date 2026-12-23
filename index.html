@@ -2092,6 +2092,7 @@ async function startConversation(listingId) {
 $("gsBackToConversations").addEventListener("click", () => {
   if (messagesStop) { messagesStop(); messagesStop = null; }
   activeConversationId = null;
+  $("gsMessagesPanel").classList.remove("gs-chat-open");
   $("gsChatArea").style.display = "none";
   $("gsConversationList").style.display = "block";
 });
