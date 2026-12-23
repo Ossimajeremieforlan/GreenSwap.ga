@@ -505,8 +505,22 @@ main {
 }
 
 .bottom {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 999 !important;
+  pointer-events: auto !important;
   box-shadow: 0 -5px 20px #10251a0a;
 }
+
+.bottom button {
+  position: relative;
+  z-index: 1000;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  }
 
 .bottom button.active {
   color: #08a66a;
