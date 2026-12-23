@@ -1964,11 +1964,19 @@ function loadConversations(user) {
     console.error(error);
     $("gsConversationList").textContent = "Impossible de charger tes messages : " + errMsg(error);
   });
-}
-
 function openConversation(id, title) {
   activeConversationId = id;
   if (messagesStop) messagesStop();
+
+  $("gsMessagesPanel").classList.add("gs-chat-open");
+  $("gsConversationList").style.display = "none";
+  $("gsChatArea").style.display = "block";
+  $("gsChatTitle").textContent = title;
+  $("gsChatAvatar").textContent = initials(title) === "👤" ? "G" : initials(title);
+
+  const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
+  messagesStop = onSnapshot(q, snapshot => {
+    const area = $("gsMessageList");
 
   $("gsConversationList").style.display = "none";
   $("gsChatArea").style.display = "block";
