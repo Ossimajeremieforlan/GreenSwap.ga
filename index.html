@@ -1237,7 +1237,11 @@ header.gs-header {
 <section id="search" class="page">
  <h2>Toutes les annonces</h2>
  <button type="button" class="link-btn" id="resetFilters" hidden>✕ Réinitialiser la recherche et les filtres</button>
- <div id="searchResults"></div>
+ <div class="gs-carousel-arrows">
+  <button type="button" onclick="scrollListings('searchResults',-1)">‹</button>
+  <button type="button" onclick="scrollListings('searchResults',1)">›</button>
+</div>
+<div id="searchResults"></div>
 </section>
 
 <section id="publish" class="page">
