@@ -1053,6 +1053,98 @@ function renderAdmin() {
     : '<p class="muted">Aucun établissement.</p>';
 }
 
+window.importEstuaireSchools = async function () {
+  const message = $("schoolImportMessage");
+
+  if (currentUser?.uid !== ADMIN_UID) {
+    message.textContent = "Accès réservé à l'administrateur.";
+    return;
+  }
+
+  const schoolsToImport = [
+    {
+      name: "École publique conventionnée Gros-Bouquet 1",
+      city: "Libreville",
+      type: "École",
+      level: "Primaire"
+    },
+    {
+      name: "École publique conventionnée Gros-Bouquet 2",
+      city: "Libreville",
+      type: "École",
+      level: "Primaire"
+    },
+    {
+      name: "École publique conventionnée des Charbonnages",
+      city: "Libreville",
+      type: "École",
+      level: "Primaire"
+    },
+    {
+      name: "École publique conventionnée d'Owendo",
+      city: "Owendo",
+      type: "École",
+      level: "Primaire"
+    },
+    {
+      name: "Lycée Blaise Pascal",
+      city: "Libreville",
+      type: "Lycée",
+      level: "Secondaire"
+    },
+    {
+      name: "Centre des Métiers de la Femme (CEMEF)",
+      city: "Libreville",
+      type: "Centre de formation",
+      level: "Formation"
+    }
+  ];
+
+  message.textContent = "Importation en cours...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "schools"));
+
+    const existing = snapshot.docs.map(d => ({
+      name: norm(d.data().name),
+      city: norm(d.data().city)
+    }));
+
+    let added = 0;
+
+    for (const school of schoolsToImport) {
+      const duplicate = existing.some(s =>
+        s.name === norm(school.name) &&
+        s.city === norm(school.city)
+      );
+
+      if (duplicate) continue;
+
+      await addDoc(collection(db, "schools"), {
+        ...school,
+        province: "Estuaire",
+        source: "Annuaire ministériel et liste publiée des établissements homologués",
+        createdAt: serverTimestamp()
+      });
+
+      existing.push({
+        name: norm(school.name),
+        city: norm(school.city)
+      });
+
+      added++;
+    }
+
+    message.textContent =
+      added + " établissement(s) ajouté(s). Les doublons ont été ignorés.";
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      "Erreur d'importation : " + errMsg(error);
+  }
+};
+
 function renderAll() { renderListings(); renderStats(); renderAdmin(); }
 
 onSnapshot(
