@@ -606,24 +606,76 @@ header.gs-header {
 </section>
 
 <section id="campus" class="page">
- <h2>📍 Campus & GPS</h2>
+ <h2>📚 Répertoire national des établissements</h2>
+ <p class="muted">Retrouve les établissements des neuf provinces du Gabon.</p>
+
  <div class="panel">
-  <label>Rechercher ton établissement</label>
-  <input id="campusInput" list="campusOptions" placeholder="Rechercher ton établissement" autocomplete="off">
-  <datalist id="campusOptions"></datalist>
-  <button class="action" type="button" onclick="chooseCampus()">Sélectionner cet établissement</button>
-  <hr>
-  <button class="action" type="button" onclick="getGPS()">Activer ma localisation GPS</button>
-  <p id="gpsResult" class="muted">Ta position sera demandée uniquement lorsque tu actives le GPS.</p>
-<a id="gpsMapLink" class="action" href="#" target="_blank" rel="noopener" hidden style="display:block;text-align:center;text-decoration:none;margin-top:10px">Voir ma position sur la carte</a>
+  <label>Rechercher un établissement</label>
+  <input id="schoolDirectorySearch" type="search"
+   placeholder="Nom, ville ou province">
+
+  <label>Province</label>
+  <select id="schoolProvinceFilter">
+   <option value="">Toutes les provinces</option>
+   <option>Estuaire</option>
+   <option>Haut-Ogooué</option>
+   <option>Moyen-Ogooué</option>
+   <option>Ngounié</option>
+   <option>Nyanga</option>
+   <option>Ogooué-Ivindo</option>
+   <option>Ogooué-Lolo</option>
+   <option>Ogooué-Maritime</option>
+   <option>Woleu-Ntem</option>
+  </select>
+
+  <label>Ville</label>
+  <select id="schoolCityFilter">
+   <option value="">Toutes les villes</option>
+  </select>
+
+  <p id="schoolDirectoryCount" class="muted">
+   Chargement des établissements...
+  </p>
+  <div id="schoolDirectoryList"></div>
  </div>
+
+ <div class="panel">
+  <h3>📍 Choisir mon établissement</h3>
+  <label>Établissement</label>
+  <select id="campusInput">
+   <option value="">Choisir un établissement</option>
+  </select>
+  <datalist id="campusOptions"></datalist>
+
+  <button class="action" type="button"
+   onclick="chooseCampus()">Sélectionner cet établissement</button>
+
+  <hr>
+  <button class="action" type="button"
+   onclick="getGPS()">Activer ma localisation GPS</button>
+
+  <p id="gpsResult" class="muted">
+   Ta position sera demandée uniquement lorsque tu actives le GPS.
+  </p>
+
+  <a id="gpsMapLink" class="action" href="#"
+   target="_blank" rel="noopener" hidden
+   style="display:block;text-align:center;text-decoration:none;margin-top:10px">
+   Voir ma position sur la carte
+  </a>
+ </div>
+
  <div class="panel">
   <h3>Mon établissement n'est pas dans la liste ?</h3>
   <form id="newSchoolForm">
    <label>Nom de l'établissement</label>
-   <input id="newSchool" required maxlength="120" placeholder="Nom de l'établissement">
+   <input id="newSchool" required maxlength="120"
+    placeholder="Nom de l'établissement">
+
    <label>Ville</label>
-   <input id="schoolCity" required maxlength="80" placeholder="Ville">
+   <input id="schoolCity" required maxlength="80"
+    placeholder="Ville">
+
    <button class="action">Proposer un établissement</button>
   </form>
   <p id="schoolMessage" class="muted"></p>
