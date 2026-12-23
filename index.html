@@ -371,7 +371,20 @@ label{font-size:14px;font-weight:bold}
   }
   }
 </style>
-  
+  @media(min-width:761px){
+  #gsMessagesPanel.gs-chat-open #gsConversationList,
+  #gsMessagesPanel.gs-chat-open #gsChatArea{
+    display:block!important;
+  }
+}
+@media(max-width:760px){
+  #gsMessagesPanel.gs-chat-open #gsConversationList{
+    display:none!important;
+  }
+  #gsMessagesPanel:not(.gs-chat-open) #gsChatArea{
+    display:none!important;
+  }
+}
 <style>/* NOUVELLE IDENTITÉ VISUELLE GREENSWAP GABON */
 body {
   background: #f7f8f7;
