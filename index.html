@@ -927,7 +927,61 @@ header.gs-header {
     height: 145px;
   }
 }
-</style>
+/* ===== CARROUSEL DES ANNONCES ===== */
+.gs-carousel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+#listingContainer,
+#searchResults {
+  display: flex !important;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 8px 3px 16px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+#listingContainer .listing,
+#searchResults .listing {
+  flex: 0 0 250px;
+  scroll-snap-align: start;
+}
+
+.gs-carousel-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.gs-carousel-arrows button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #087c5a;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gs-carousel-arrows button:active {
+  transform: scale(.94);
+}
+
+@media(max-width:600px) {
+  #listingContainer .listing,
+  #searchResults .listing {
+    flex-basis: 82%;
+  }
+                               }</style>
 </head>
 <body>
 <div id="gsConfirm">
