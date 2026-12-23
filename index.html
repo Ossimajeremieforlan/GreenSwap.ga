@@ -1051,7 +1051,11 @@ header.gs-header {
   <h2>Annonces récentes</h2>
   <a onclick="showPage('search')">Voir tout</a>
  </div>
- <div id="listingContainer"><p class="muted">Chargement des annonces…</p></div>
+ <div class="gs-carousel-arrows">
+  <button type="button" onclick="scrollListings('listingContainer',-1)">‹</button>
+  <button type="button" onclick="scrollListings('listingContainer',1)">›</button>
+</div>
+<div id="listingContainer"><p class="muted">Chargement des annonces…</p></div>
 <div class="boost-section">
   <h3>Formules Boost ✨</h3>
 
