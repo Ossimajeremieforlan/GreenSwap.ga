@@ -625,30 +625,87 @@ header.gs-header {
   <h3>Formules Boost ✨</h3>
 
   <div class="boost-grid">
-    <div class="boost-card">
-      <span>Starter</span>
+
+    <div class="boost-card starter">
+      <span>🟢 STARTER</span>
       <strong>500 F</strong>
-      <small>• 2 jours</small>
+      <small>2 jours de visibilité</small>
+
+      <details>
+        <summary class="boost-arrow">
+          Voir les règles <span class="arrow">▼</span>
+        </summary>
+
+        <div class="boost-rules">
+          <p>✓ Durée : 48 heures</p>
+          <p>✓ Début après validation du paiement</p>
+          <p>✓ Visibilité Boost pendant la durée choisie</p>
+
+          <button class="choose-boost" type="button"
+            onclick="document.getElementById('pBoost').value='48h';showPage('publish')">
+            Choisir Starter
+          </button>
+        </div>
+      </details>
     </div>
 
     <div class="boost-card popular">
-      <span>Populaire</span>
+      <b class="popular-label">⭐ POPULAIRE</b>
+      <span>🟡 POPULAIRE</span>
       <strong>1 000 F</strong>
-      <small>• 7 jours</small>
-      <b class="popular-label">Populaire</b>
+      <small>7 jours de visibilité</small>
+
+      <details>
+        <summary class="boost-arrow">
+          Voir les règles <span class="arrow">▼</span>
+        </summary>
+
+        <div class="boost-rules">
+          <p>✓ Durée : 7 jours</p>
+          <p>✓ Début après validation du paiement</p>
+          <p>✓ Visibilité Boost pendant la durée choisie</p>
+
+          <button class="choose-boost" type="button"
+            onclick="document.getElementById('pBoost').value='7days';showPage('publish')">
+            Choisir Populaire
+          </button>
+        </div>
+      </details>
     </div>
 
-    <div class="boost-card">
-      <span>Pro</span>
+    <div class="boost-card pro">
+      <span>🔵 PRO</span>
       <strong>2 000 F</strong>
-      <small>• 15 jours</small>
+      <small>15 jours de visibilité</small>
+
+      <details>
+        <summary class="boost-arrow">
+          Voir les règles <span class="arrow">▼</span>
+        </summary>
+
+        <div class="boost-rules">
+          <p>✓ Durée : 15 jours</p>
+          <p>✓ Début après validation du paiement</p>
+          <p>✓ Visibilité Boost pendant la durée choisie</p>
+
+          <button class="choose-boost" type="button"
+            onclick="document.getElementById('pBoost').value='15days';showPage('publish')">
+            Choisir Pro
+          </button>
+        </div>
+      </details>
     </div>
+
   </div>
 
-  <p class="boost-note">ⓘ Boost = plus de visibilité pour ton annonce.</p>
+  <p class="boost-note">
+    ⓘ Boost = plus de visibilité pour ton annonce.
+  </p>
+
   <button class="action" onclick="showPage('publish')">
     Publier et choisir un Boost
   </button>
+
   <p class="muted">Paiement non encore activé.</p>
 </div>
  <div class="payment">
