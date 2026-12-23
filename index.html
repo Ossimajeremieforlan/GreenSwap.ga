@@ -573,7 +573,44 @@ header.gs-header {
   }
 }
 </style>
+<style>
+@media (max-width: 600px) {
+  .boost-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
+  .boost-card {
+    min-height: auto;
+    padding: 13px 15px;
+    gap: 7px;
+    border-radius: 15px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .boost-card span {
+    font-size: 12px;
+  }
+
+  .boost-card strong {
+    font-size: 20px;
+  }
+
+  .boost-card small {
+    font-size: 12px;
+  }
+
+  .boost-card details {
+    flex-basis: 100%;
+  }
+
+  .boost-card .boost-arrow {
+    padding: 7px;
+  }
+}
+</style>
 </head>
 <body>
 <div id="gsConfirm">
