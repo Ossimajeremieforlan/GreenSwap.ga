@@ -1176,12 +1176,90 @@ $("productForm").addEventListener("submit", async e => {
 onSnapshot(collection(db, "schools"), snapshot => {
   allSchools = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), "fr"));
-  $("campusOptions").innerHTML = allSchools
-    .map(s => `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`)
-    .join("");
+
+  const options = allSchools.map(s =>
+    `<option value="${safe(s.name)} — ${safe(s.city)}"></option>`
+  ).join("");
+
+  $("campusOptions").innerHTML = options;
+
+  $("campusInput").innerHTML =
+    '<option value="">Choisir un établissement</option>' +
+    allSchools.map(s =>
+      `<option value="${safe(s.name)} — ${safe(s.city)}">${safe(s.name)} — ${safe(s.city)}</option>`
+    ).join("");
+
+  $("gsSignupSchool").innerHTML =
+    '<option value="">Choisir ton établissement</option>' +
+    allSchools.map(s =>
+      `<option value="${safe(s.name)} — ${safe(s.city)}">${safe(s.name)} — ${safe(s.city)}</option>`
+    ).join("");
+
+  const cities = [...new Set(allSchools.map(s => String(s.city || "").trim()).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "fr"));
+
+  $("schoolCityFilter").innerHTML =
+    '<option value="">Toutes les villes</option>' +
+    cities.map(city => `<option value="${safe(city)}">${safe(city)}</option>`).join("");
+
+  renderSchoolDirectory();
   renderStats();
   renderAdmin();
-}, error => console.error("Erreur établissements :", error));
+
+}, error => {
+  console.error("Erreur établissements :", error);
+  $("schoolDirectoryCount").textContent =
+    "Impossible de charger les établissements. Vérifie Firebase.";
+});
+
+function renderSchoolDirectory() {
+  const search = norm($("schoolDirectorySearch").value);
+  const province = norm($("schoolProvinceFilter").value);
+  const city = norm($("schoolCityFilter").value);
+
+  const results = allSchools.filter(s => {
+    const text = norm([
+      s.name, s.city, s.province, s.type, s.category, s.level
+    ].join(" "));
+
+    return (!search || text.includes(search)) &&
+      (!province || norm(s.province) === province) &&
+      (!city || norm(s.city) === city);
+  });
+
+  $("schoolDirectoryCount").textContent =
+    results.length + " établissement(s) affiché(s) sur " +
+    allSchools.length + " enregistré(s).";
+
+  $("schoolDirectoryList").innerHTML = results.length
+    ? results.map(s => `
+      <div class="school-row">
+        <div>
+          <strong>${safe(s.name || "Établissement")}</strong>
+          <p class="muted">
+            ${safe(s.city || "Ville non renseignée")}
+            ${s.province ? " · " + safe(s.province) : ""}
+          </p>
+        </div>
+        <button type="button"
+          onclick="selectDirectorySchool('${safe(s.id)}')">
+          Choisir
+        </button>
+      </div>
+    `).join("")
+    : '<p class="muted">Aucun établissement trouvé.</p>';
+}
+
+window.selectDirectorySchool = function(id) {
+  const school = allSchools.find(s => s.id === id);
+  if (!school) return;
+
+  $("campusInput").value = `${school.name} — ${school.city}`;
+  chooseCampus();
+};
+
+["schoolDirectorySearch", "schoolProvinceFilter", "schoolCityFilter"]
+  .forEach(id => $(id).addEventListener("input", renderSchoolDirectory));
 
 function setCampus(label) {
   currentCampus = label || "";
