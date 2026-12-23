@@ -105,26 +105,86 @@ label{font-size:14px;font-weight:bold}
   border:1px solid #ccc;border-radius:15px;
   background:#f7f7f7;padding:17px;
   margin:8px 0 20px;
-        }.boost-section{margin-top:30px}
-.boost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.boost-card{
-  position:relative;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:12px;
-  min-height:145px;padding:12px 5px;
-  border:1px solid #ccc;border-radius:17px;background:#fafafa;
-  text-align:center;
+  .boost-section{margin-top:30px}
+.boost-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
 }
-.boost-card strong{font-size:23px;color:#17221d}
-.boost-card small{font-size:13px}
-.boost-card.popular{background:#e5f3df;border:2px solid #83bd8b}
+.boost-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  min-height:150px;
+  padding:16px 8px;
+  border:2px solid transparent;
+  border-radius:18px;
+  text-align:center;
+  color:white;
+  box-shadow:0 5px 14px rgba(0,0,0,.10);
+}
+.boost-card.starter{background:#087c45;border-color:#056337}
+.boost-card.popular{background:#f4d326;border-color:#d8b900;color:#17221d}
+.boost-card.pro{background:#1769c2;border-color:#10549d}
+.boost-card strong{font-size:22px;color:inherit}
+.boost-card small{font-size:13px;color:inherit}
+.boost-card .boost-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  padding:8px 4px;
+  border:1px solid currentColor;
+  border-radius:10px;
+  background:rgba(255,255,255,.15);
+  color:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.boost-card details{width:100%;font-size:12px}
+.boost-card details[open] .arrow{transform:rotate(180deg)}
+.boost-card .boost-rules{
+  margin-top:8px;
+  padding:9px 7px;
+  border-radius:10px;
+  background:rgba(255,255,255,.17);
+  text-align:left;
+  line-height:1.5;
+}
+.boost-card .boost-rules p{margin:5px 0}
+.boost-card .choose-boost{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:9px 4px;
+  background:white;
+  color:#17221d;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
 .popular-label{
-  position:absolute;top:-12px;background:#087c5a;
-  color:white;padding:4px 12px;border-radius:15px;font-size:12px
+  position:absolute;
+  top:-12px;
+  background:#17221d;
+  color:white;
+  padding:4px 10px;
+  border-radius:15px;
+  font-size:11px;
 }
 .boost-note{
-  text-align:center;background:#edf6e9;padding:10px;
-  border-radius:10px;font-size:13px;margin:14px 0;
-  }.heading h2{margin:12px 0 15px}
+  text-align:center;
+  background:#edf6e9;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  margin:14px 0;
+}
+.heading h2{margin:12px 0 15px}
 #searchInput{margin-bottom:8px}
 .bottom .ico{font-size:27px;line-height:30px}
 .bottom .publish-nav .ico{
