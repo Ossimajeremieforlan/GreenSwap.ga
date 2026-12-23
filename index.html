@@ -333,13 +333,29 @@ main {
 
 <div id="gsToast" role="status"></div>
 
+
 <header class="gs-header">
   <div class="brand">
-    <span class="brand-leaf">🌿</span>
-    GREEN SWAP GABON
+    <span class="brand-leaf">G</span>
+    <span class="brand-name">
+      Green<span>Swap</span>
+      <small>G A B O N</small>
+    </span>
   </div>
-  <div class="profile-icon" id="headerAvatar" onclick="showPage('profile')">👤</div>
+
+  <div class="header-actions">
+    <button class="header-bell" type="button">♧</button>
+    <button class="header-publish"
+      type="button"
+      onclick="showPage('publish')">
+      ＋ Publier
+    </button>
+    <button class="profile-icon"
+      id="headerAvatar"
+      onclick="showPage('profile')">👤</button>
+  </div>
 </header>
+
 
 <main>
 <section id="home" class="page show">
