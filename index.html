@@ -702,10 +702,26 @@ header.gs-header {
   <p id="gsStatus">Tu n'es pas connecté.</p>
   <div id="gsGuestForms">
    <form id="gsSignup">
-    <input id="gsName" placeholder="Ton nom" required maxlength="60" autocomplete="name">
-    <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required autocomplete="email">
-    <input id="gsPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" required autocomplete="new-password">
-    <button class="action">Créer mon compte</button>
+  <label>Nom complet</label>
+  <input id="gsName" placeholder="Ton nom" required maxlength="60" autocomplete="name">
+
+  <label>Adresse e-mail</label>
+  <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required autocomplete="email">
+
+  <label>Ton établissement</label>
+  <input id="gsSignupSchool"
+    list="campusOptions"
+    placeholder="Rechercher ton établissement"
+    required
+    maxlength="120"
+    autocomplete="off">
+
+  <label>Mot de passe</label>
+  <input id="gsPassword" type="password" minlength="6"
+    placeholder="6 caractères minimum"
+    required autocomplete="new-password">
+
+  <button class="action">Créer mon compte</button>
    </form>
    <hr>
    <form id="gsLogin">
