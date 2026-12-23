@@ -1859,15 +1859,21 @@ function loadConversations(user) {
     conversations.sort((a, b) =>
       (b.lastMessageAt?.toMillis?.() || 0) - (a.lastMessageAt?.toMillis?.() || 0));
 
-    list.innerHTML = conversations.length
+        list.innerHTML = conversations.length
       ? conversations.map(c => {
           const otherUid = (c.participants || []).find(uid => uid !== user.uid);
           const otherName = c.participantNames?.[otherUid] || "Utilisateur";
+          const avatar = initials(otherName);
           return `<button class="action gs-open-chat" type="button"
-              data-id="${safe(c.id)}" data-title="${safe(otherName)}"
-              style="display:block;width:100%;margin:8px 0;">
-              ${safe(otherName)}<br>
-              <small>${safe(c.listingName || "Article")} · ${safe(c.lastMessage || "Ouvrir")}</small>
+              data-id="${safe(c.id)}" data-title="${safe(otherName)}">
+              <span class="gs-conv-avatar">${safe(avatar)}</span>
+              <span class="gs-conv-info">
+                <span class="gs-conv-name">${safe(otherName)}</span>
+                <span class="gs-conv-preview">
+                  ${safe(c.listingName || "Article")} · ${safe(c.lastMessage || "Ouvrir la conversation")}
+                </span>
+              </span>
+              <span aria-hidden="true">›</span>
             </button>`;
         }).join("")
       : "<p>Aucune conversation pour le moment. Contacte un vendeur depuis une annonce.</p>";
