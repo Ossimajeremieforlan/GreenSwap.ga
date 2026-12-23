@@ -384,6 +384,67 @@ label{font-size:14px;font-weight:bold}
     display:none!important;
   }
   }
+
+/* ===== BULLES DE MESSAGERIE GREENSWAP ===== */
+#gsMessagesPanel .gs-message-list {
+  background: #edf4f0;
+  padding: 18px 14px;
+  scroll-behavior: smooth;
+}
+
+#gsMessagesPanel .gs-message-row {
+  display: flex;
+  width: 100%;
+  margin: 13px 0;
+}
+
+#gsMessagesPanel .gs-message-bubble {
+  max-width: min(78%, 430px);
+  padding: 12px 15px;
+  border-radius: 19px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 9px rgba(20, 50, 35, .08);
+}
+
+#gsMessagesPanel .gs-message-row.mine .gs-message-bubble {
+  background: linear-gradient(135deg, #087c5a, #159b76);
+  color: #fff;
+  border: none;
+  border-bottom-right-radius: 5px;
+}
+
+#gsMessagesPanel .gs-message-row.theirs .gs-message-bubble {
+  background: #fff;
+  color: #24352d;
+  border: 1px solid #e1eae4;
+  border-bottom-left-radius: 5px;
+}
+
+#gsMessagesPanel .gs-message-time {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  text-align: right;
+  opacity: .75;
+}
+
+#gsMessagesPanel .gs-message-row.mine .gs-message-time {
+  color: #e3fff1;
+}
+
+#gsMessagesPanel .gs-message-row.theirs .gs-message-time {
+  color: #748078;
+}
+
+@media(max-width:600px) {
+  #gsMessagesPanel .gs-message-bubble {
+    max-width: 88%;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+}
 </style>
 <style>/* NOUVELLE IDENTITÉ VISUELLE GREENSWAP GABON */
 body {
