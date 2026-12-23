@@ -1900,13 +1900,20 @@ function openConversation(id, title) {
   const q = query(collection(db, "conversations", id, "messages"), orderBy("createdAt", "asc"));
   messagesStop = onSnapshot(q, snapshot => {
     const area = $("gsMessageList");
-    area.innerHTML = snapshot.docs.map(d => {
+        area.innerHTML = snapshot.docs.map(d => {
       const m = d.data();
       const mine = m.senderUid === currentUser?.uid;
-      return `<p style="text-align:${mine ? "right" : "left"}">
-          <span style="background:${mine ? "#e3f5df" : "#f1f1f1"};padding:9px;border-radius:10px;display:inline-block;max-width:85%;overflow-wrap:anywhere;text-align:left">
-            ${safe(m.text)}
-          </span></p>`;
+      const date = m.createdAt?.toDate?.();
+      const heure = date
+        ? date.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
+        : "";
+
+      return `<div class="gs-message-row ${mine ? "mine" : "theirs"}">
+        <div class="gs-message-bubble">
+          ${safe(m.text)}
+          <span class="gs-message-time">${heure}</span>
+        </div>
+      </div>`;
     }).join("") || "<p>Écris le premier message.</p>";
     area.scrollTop = area.scrollHeight;
   }, error => {
