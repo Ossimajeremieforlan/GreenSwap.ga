@@ -1375,29 +1375,47 @@ function applyProfile() {
   renderAll();
 }
 
+
 $("gsSignup").addEventListener("submit", async e => {
   e.preventDefault();
+
   const name = $("gsName").value.trim();
   const email = $("gsEmail").value.trim();
   const password = $("gsPassword").value;
-  if (!name) { notify("Entre ton nom.", "warning"); return; }
+  const school = $("gsSignupSchool").value.trim();
+
+  if (!name) {
+    notify("Entre ton nom.", "warning");
+    return;
+  }
+
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
+
     try {
-      await setDoc(doc(db, "users", cred.user.uid), { name, email, createdAt: serverTimestamp() });
-      currentProfile = { name, email };
+      await setDoc(doc(db, "users", cred.user.uid), {
+        name,
+        email,
+        school,
+        createdAt: serverTimestamp()
+      });
+
+      currentProfile = { name, email, school };
     } catch (error) {
       console.error(error);
-      notify("Compte créé, mais ton profil n'a pas pu être enregistré. Complète-le plus tard.", "warning");
+      notify("Compte créé, mais ton profil n'a pas pu être enregistré.", "warning");
     }
+
     applyProfile();
     e.target.reset();
     notify("Compte créé avec succès !");
     goAfterLogin();
+
   } catch (error) {
     notify("Erreur : " + errMsg(error), "error");
   }
 });
+
 
 $("gsLogin").addEventListener("submit", async e => {
   e.preventDefault();
