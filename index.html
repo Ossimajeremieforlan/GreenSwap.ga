@@ -1599,7 +1599,15 @@ function card(p) {
       ${action}
     </div></article>`;
 }
+function scrollListings(id, direction) {
+  const container = document.getElementById(id);
+  if (!container) return;
 
+  container.scrollBy({
+    left: direction * container.clientWidth * 0.8,
+    behavior: "smooth"
+  });
+}
 function renderListings() {
   const home = $("listingContainer");
   const all = $("searchResults");
