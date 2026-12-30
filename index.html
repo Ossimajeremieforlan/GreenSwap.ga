@@ -981,7 +981,71 @@ header.gs-header {
   #searchResults .listing {
     flex-basis: 82%;
   }
-                               }</style>
+                               }/* ===== FINITION PREMIUM DES CARTES GREENSWAP ===== */
+.listing {
+  border: 1px solid rgba(8, 124, 90, .16);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff 70%, #f5fbf7);
+  box-shadow:
+    0 7px 22px rgba(8, 124, 90, .09),
+    0 2px 8px rgba(23, 101, 181, .04);
+  transition: transform .22s ease, box-shadow .22s ease,
+              border-color .22s ease;
+}
+
+.listing .product-icon {
+  height: 175px;
+  background: linear-gradient(
+    135deg,
+    #e8f7ef 0%,
+    #fff9dc 52%,
+    #eaf2ff 100%
+  );
+  border-bottom: 1px solid #e8eee9;
+}
+
+.listing .product-info {
+  padding: 18px;
+  gap: 10px;
+}
+
+.listing .product-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.listing .price {
+  color: #087c5a;
+  font-size: 23px;
+  letter-spacing: -.4px;
+  padding: 9px 0;
+}
+
+.listing .action {
+  min-height: 45px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(8, 124, 90, .12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .listing:hover {
+    transform: translateY(-5px);
+    border-color: rgba(8, 124, 90, .35);
+    box-shadow:
+      0 13px 30px rgba(8, 124, 90, .13),
+      0 0 15px rgba(245, 211, 40, .10);
+  }
+}
+
+@media (max-width: 600px) {
+  .listing .product-icon {
+    height: 165px;
+  }
+
+  .listing .product-info {
+    padding: 15px;
+  }
+}</style>
 </head>
 <body>
 <div id="gsConfirm">
