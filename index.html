@@ -1912,7 +1912,15 @@ let publishing = false;
 let sending = false;
 let conversationsStop = null;
 let messagesStop = null;
-let activeConversationId = null;
+let activeConversationId = null;let favoriteIds = new Set();
+
+try {
+  favoriteIds = new Set(
+    JSON.parse(localStorage.getItem("gs_favorites") || "[]")
+  );
+} catch {
+  favoriteIds = new Set();
+}
 
 /* ---------- Navigation ---------- */
 window.showPage = function (id) {
