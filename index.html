@@ -1057,6 +1057,45 @@ header.gs-header {
   #searchResults .listing {
     flex-basis: 86%;
   }
+  }/* ===== ZONE VISUELLE DES ANNONCES ===== */
+.listing .product-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 175px;
+  font-size: 68px;
+  color: #087c5a;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.95), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(255,220,70,.25), transparent 35%),
+    linear-gradient(135deg, #e8f7ef, #fff9dc 55%, #eaf2ff);
+}
+
+.listing .product-icon::before,
+.listing .product-icon::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.listing .product-icon::before {
+  width: 125px;
+  height: 125px;
+  top: -55px;
+  right: -35px;
+  background: rgba(15, 160, 105, .10);
+}
+
+.listing .product-icon::after {
+  width: 100px;
+  height: 100px;
+  bottom: -50px;
+  left: -25px;
+  background: rgba(35, 105, 210, .10);
   }</style>
 </head>
 <body>
