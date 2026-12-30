@@ -2189,7 +2189,22 @@ document.addEventListener("click", e => {
   else if (act === "login") requireLogin(currentPage);
   else if (act === "delete-school") deleteSchool(id);
   else if (act === "favorite") toggleFavorite(id);
-});
+});function toggleFavorite(id) {
+  if (favoriteIds.has(id)) {
+    favoriteIds.delete(id);
+  } else {
+    favoriteIds.add(id);
+  }
+
+  localStorage.setItem("gs_favorites", JSON.stringify([...favoriteIds]));
+  renderListings();
+
+  notify(
+    favoriteIds.has(id)
+      ? "Annonce ajoutée aux favoris."
+      : "Annonce retirée des favoris."
+  );
+  }
 
 async function deleteListing(id) {
   const user = currentUser;
