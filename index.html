@@ -1976,7 +1976,14 @@ function card(p) {
   const mine = !!currentUser && currentUser.uid === p.sellerUid;
   const boosted = isBoosted(p);
   const pending = mine && p.boostPlan && p.boostPlan !== "none" && !boosted;
-  let action = "";
+    <button type="button"
+      class="gs-favorite-btn ${favoriteIds.has(p.id) ? "active" : ""}"
+      data-act="favorite"
+      data-id="${safe(p.id)}"
+      aria-label="Ajouter aux favoris"
+      aria-pressed="${favoriteIds.has(p.id)}">
+      ${favoriteIds.has(p.id) ? "♥" : "♡"}
+    </button>  let action = "";
   if (mine) {
     action = `<button class="action btn-danger" data-act="delete" data-id="${safe(p.id)}">🗑️ Supprimer mon annonce</button>`;
   } else if (p.sellerUid && currentUser) {
