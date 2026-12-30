@@ -1045,7 +1045,19 @@ header.gs-header {
   .listing .product-info {
     padding: 15px;
   }
-}</style>
+}/* ===== FORMAT AMÉLIORÉ DES ANNONCES ===== */
+#listingContainer .listing,
+#searchResults .listing {
+  flex: 0 0 290px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  #listingContainer .listing,
+  #searchResults .listing {
+    flex-basis: 86%;
+  }
+  }</style>
 </head>
 <body>
 <div id="gsConfirm">
