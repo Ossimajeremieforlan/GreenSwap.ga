@@ -2183,10 +2183,12 @@ document.addEventListener("click", e => {
   const btn = e.target.closest("[data-act]");
   if (!btn) return;
   const { act, id } = btn.dataset;
+
   if (act === "delete") deleteListing(id);
   else if (act === "contact") startConversation(id);
   else if (act === "login") requireLogin(currentPage);
   else if (act === "delete-school") deleteSchool(id);
+  else if (act === "favorite") toggleFavorite(id);
 });
 
 async function deleteListing(id) {
