@@ -2189,7 +2189,9 @@ document.addEventListener("click", e => {
   else if (act === "login") requireLogin(currentPage);
   else if (act === "delete-school") deleteSchool(id);
   else if (act === "favorite") toggleFavorite(id);
-});function toggleFavorite(id) {
+});
+
+function toggleFavorite(id) {
   if (favoriteIds.has(id)) {
     favoriteIds.delete(id);
   } else {
