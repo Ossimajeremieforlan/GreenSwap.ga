@@ -2269,6 +2269,7 @@ $("productForm").addEventListener("submit", async e => {
       name,
       category: $("pCategory").value,
       price: Math.round(price),
+      condition: $("pCondition").value,
       school: $("pSchool").value.trim() || "Gabon",
       description: $("pDescription").value.trim(),
       sellerUid: user.uid,
