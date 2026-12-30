@@ -2007,6 +2007,7 @@ function card(p) {
       ${pending ? '<span class="badge pending">⏳ Boost en attente de paiement</span>' : ""}
       <h3>${safe(p.name)}</h3>
       <div class="school">▦ ${safe(p.school || "Gabon")}</div>
+      ${p.condition ? `<span class="badge condition">État : ${safe(p.condition)}</span>` : ""}
       ${p.description ? `<p class="desc">${safe(String(p.description).slice(0, 120))}</p>` : ""}
       <div class="price">${Number(p.price).toLocaleString("fr-FR")} FCFA</div>
       ${action}
