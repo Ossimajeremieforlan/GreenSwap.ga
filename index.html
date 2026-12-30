@@ -1454,6 +1454,13 @@ header.gs-header {
    <input id="pName" required minlength="3" maxlength="100" placeholder="Nom du produit">
 
    <select id="pCategory"><option>Livres</option><option>Fournitures</option><option>Services</option></select>
+    <label>État de l'article</label>
+<select id="pCondition" required>
+  <option value="Neuf">Neuf</option>
+  <option value="Très bon état">Très bon état</option>
+  <option value="Bon état">Bon état</option>
+  <option value="État satisfaisant">État satisfaisant</option>
+</select>
    <label>Prix en FCFA</label>
    <input id="pPrice" type="number" min="0" max="10000000" step="1" inputmode="numeric" required>
    <label>Établissement</label>
