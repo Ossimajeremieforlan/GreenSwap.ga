@@ -1454,6 +1454,30 @@ header.gs-header {
 <div id="searchResults"></div>
 </section>
 
+<section id="listingDetail" class="page">
+  <button type="button" class="link-btn" onclick="showPage('home')">
+    ← Retour aux annonces
+  </button>
+
+  <div class="panel">
+    <div id="detailIcon" class="product-icon">📦</div>
+    <h2 id="detailName">Nom de l'article</h2>
+    <p id="detailSchool" class="school"></p>
+    <span id="detailCondition" class="badge condition"></span>
+    <h2 id="detailPrice" class="price"></h2>
+
+    <h3>Description</h3>
+    <p id="detailDescription"></p>
+
+    <p id="detailViews">👁️ 0 vue</p>
+
+    <button type="button" class="action btn-green"
+      id="detailContact" data-act="contact">
+      💬 Contacter le vendeur
+    </button>
+  </div>
+</section>
+
 <section id="publish" class="page">
  <h2>＋ Publier une annonce</h2>
  <div class="hint" id="publishLoginHint" hidden>
