@@ -2710,7 +2710,7 @@ $("saveProfileBtn").addEventListener("click", async () => {
   if (!name) { notify("Entre ton nom.", "warning"); return; }
   try {
     await setDoc(doc(db, "users", currentUser.uid),
-      { name, school, email: currentUser.email, updatedAt: serverTimestamp() },
+      { name, school, avatarId, email: currentUser.email, updatedAt: serverTimestamp() },
       { merge: true });
     currentProfile = { ...(currentProfile || {}), name, school };
     const match = allSchools.find(s => norm(`${s.name} — ${s.city}`) === norm(school));
