@@ -2607,7 +2607,27 @@ function currentName() {
   return currentProfile?.name || (currentUser?.email || "").split("@")[0] || "Utilisateur";
 }
 
-function renderAuth() {
+function avatarEmoji(id) {
+  const avatars = {
+    boy1: "👦🏿",
+    boy2: "👓",
+    boy3: "😎",
+    boy4: "🧑🏿‍🦱",
+    boy5: "🧢",
+    girl1: "👩🏿",
+    girl2: "👧🏿",
+    girl3: "💁🏿‍♀️",
+    girl4: "👩🏿‍🦱",
+    girl5: "🤓",
+    oldman: "👴🏿",
+    oldwoman: "👵🏿",
+    hood1: "🥷🏿",
+    hood2: "🥷🏾",
+    plus1: "🧑🏿"
+  };
+
+  return avatars[id] || "👤";
+} function renderAuth() {
   const u = currentUser;
   $("gsStatus").textContent = u ? "Connecté : " + u.email : "Tu n'es pas connecté.";
   $("gsGuestForms").hidden = !!u;
