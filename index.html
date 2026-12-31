@@ -2704,7 +2704,12 @@ initAvatarPicker(); function renderAuth() {
 
 function applyProfile() {
   $("profileName").value = currentProfile?.name || "";
-  $("profileAvatar").value = currentProfile?.avatarId || "boy1";
+  $("profileAvatar").value = currentProfile?.avatarId || "boy1"; $("gsAvatarGrid").querySelectorAll("button").forEach(btn => {
+  btn.classList.toggle(
+    "selected",
+    btn.dataset.avatar === $("profileAvatar").value
+  );
+});
 
   const school = currentProfile?.school || currentCampus || "";
   $("profileSchool").value = school;
