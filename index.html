@@ -2023,7 +2023,32 @@ function filteredListings() {
       norm(p.description).includes(q);
   }).sort((a, b) => (isBoosted(b) - isBoosted(a)) || (createdMs(b) - createdMs(a)));
 }
+async function refreshListingViews(p) {
+  try {
+    if (currentUser && currentUser.uid !== p.sellerUid) {
+      const viewRef = doc(
+        db, "listings", p.id, "views", currentUser.uid
+      );
 
+      const existing = await getDoc(viewRef);
+
+      if (!existing.exists()) {
+        await setDoc(viewRef, {
+          createdAt: serverTimestamp()
+        });
+      }
+    }
+
+    const result = await getCountFromServer(
+      collection(db, "listings", p.id, "views")
+    );
+
+    $("detailViews").textContent =
+      "👁️ " + result.data().count + " vue(s)";
+  } catch (error) {
+    console.error("Erreur compteur de vues :", error);
+  }
+}
 function openListing(id) {
   const p = allListings.find(item => item.id === id);
 
