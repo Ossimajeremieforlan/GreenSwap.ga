@@ -2705,6 +2705,7 @@ $("gsLogout").addEventListener("click", async () => {
 $("saveProfileBtn").addEventListener("click", async () => {
   if (!currentUser) { requireLogin("profile"); return; }
   const name = $("profileName").value.trim();
+  const avatarId = $("profileAvatar").value;
   const school = $("profileSchool").value.trim();
   if (!name) { notify("Entre ton nom.", "warning"); return; }
   try {
