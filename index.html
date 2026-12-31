@@ -1876,10 +1876,11 @@ import {
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
+  import {
   getFirestore, doc, getDoc, setDoc, collection,
-addDoc, getDocs, deleteDoc, updateDoc, onSnapshot,
-getCountFromServer, query, orderBy, limit, where, serverTimestamp
+  addDoc, getDocs, deleteDoc, updateDoc, onSnapshot,
+  getCountFromServer, query, orderBy, limit, where, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBadf36-aCSPnREXLs2j9h6VR616sJE4Gw",
