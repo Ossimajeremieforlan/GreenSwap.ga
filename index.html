@@ -2716,9 +2716,9 @@ initAvatarPicker(); function renderAuth() {
   $("gsStatus").textContent = u ? "Connecté : " + u.email : "Tu n'es pas connecté.";
   $("gsGuestForms").hidden = !!u;
   $("gsLogout").hidden = !u;
-  $("profileForm").hidden = !u;
-  $("publishLoginHint").hidden = !!u;
-  $("headerAvatar").textContent = u ? avatarEmoji(currentProfile?.avatarId) : "👤";
+  $("headerAvatar").innerHTML = u
+  ? `<img src="${avatarPath(currentProfile?.avatarId)}" alt="Mon avatar">`
+  : "👤";
 }
 
 function applyProfile() {
