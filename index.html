@@ -1587,25 +1587,42 @@ header.gs-header {
   <label>Nom</label>
   <input id="profileName" maxlength="60" placeholder="Ton nom">
   <label>Établissement</label>
-  <input id="profileSchool" list="campusOptions" maxlength="120" placeholder="Ton établissement" autocomplete="off">
-      <label>Choisis ton avatar</label>
-   <select id="profileAvatar">
-    <option value="boy1">👦🏿 Garçon classique 1</option>
-    <option value="boy2">👓 Garçon à lunettes</option>
-    <option value="boy3">😎 Garçon souriant</option>
-    <option value="boy4">🧑🏿‍🦱 Garçon bouclé</option>
-    <option value="boy5">🧢 Garçon casquette</option>
-    <option value="girl1">👩🏿 Fille tresses</option>
-    <option value="girl2">👧🏿 Fille chignon</option>
-    <option value="girl3">💁🏿‍♀️ Fille élégante</option>
-    <option value="girl4">👩🏿‍🦱 Fille cheveux bouclés</option>
-    <option value="girl5">🤓 Fille à lunettes</option>
-    <option value="oldman">👴🏿 Homme âgé</option>
-    <option value="oldwoman">👵🏿 Femme âgée</option>
-    <option value="hood1">🥷🏿 Personnage cagoulé 1</option>
-    <option value="hood2">🥷🏾 Personnage cagoulé 2</option>
-    <option value="plus1">🧑🏿 Personnage grande carrure</option>
-   </select>
+  <input id="profileSchool" list="campusOptions" maxlength="120" 
+    <label>Choisis ton avatar</label>
+<div class="gs-avatar-grid" id="gsAvatarGrid">
+  <button type="button" data-avatar="boy1">👦🏿<small>Garçon 1</small></button>
+  <button type="button" data-avatar="boy2">👓<small>Lunettes</small></button>
+  <button type="button" data-avatar="boy3">😎<small>Souriant</small></button>
+  <button type="button" data-avatar="boy4">🧑🏿‍🦱<small>Bouclé</small></button>
+  <button type="button" data-avatar="boy5">🧢<small>Casquette</small></button>
+  <button type="button" data-avatar="girl1">👩🏿<small>Tresses</small></button>
+  <button type="button" data-avatar="girl2">👧🏿<small>Chignon</small></button>
+  <button type="button" data-avatar="girl3">💁🏿‍♀️<small>Élégante</small></button>
+  <button type="button" data-avatar="girl4">👩🏿‍🦱<small>Boucles</small></button>
+  <button type="button" data-avatar="girl5">🤓<small>Lunettes</small></button>
+  <button type="button" data-avatar="oldman">👴🏿<small>Ancien</small></button>
+  <button type="button" data-avatar="oldwoman">👵🏿<small>Ancienne</small></button>
+  <button type="button" data-avatar="hood1">🥷🏿<small>Cagoule 1</small></button>
+  <button type="button" data-avatar="hood2">🥷🏾<small>Cagoule 2</small></button>
+  <button type="button" data-avatar="plus1">🧑🏿<small>Grande carrure</small></button>
+</div>
+<select id="profileAvatar" hidden>
+  <option value="boy1">Garçon 1</option>
+  <option value="boy2">Garçon 2</option>
+  <option value="boy3">Garçon 3</option>
+  <option value="boy4">Garçon 4</option>
+  <option value="boy5">Garçon 5</option>
+  <option value="girl1">Fille 1</option>
+  <option value="girl2">Fille 2</option>
+  <option value="girl3">Fille 3</option>
+  <option value="girl4">Fille 4</option>
+  <option value="girl5">Fille 5</option>
+  <option value="oldman">Homme âgé</option>
+  <option value="oldwoman">Femme âgée</option>
+  <option value="hood1">Cagoule 1</option>
+  <option value="hood2">Cagoule 2</option>
+  <option value="plus1">Grande carrure</option>
+</select>
    <button class="action" id="saveProfileBtn" type="button">Enregistrer</button>
  </div>
 
