@@ -2712,7 +2712,7 @@ $("saveProfileBtn").addEventListener("click", async () => {
     await setDoc(doc(db, "users", currentUser.uid),
       { name, school, avatarId, email: currentUser.email, updatedAt: serverTimestamp() },
       { merge: true });
-    currentProfile = { ...(currentProfile || {}), name, school };
+    currentProfile = { ...(currentProfile || {}), name, school, avatarId };
     const match = allSchools.find(s => norm(`${s.name} — ${s.city}`) === norm(school));
     if (match) setCampus(`${match.name} — ${match.city}`);
     renderAuth();
