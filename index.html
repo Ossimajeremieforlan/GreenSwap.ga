@@ -2624,7 +2624,7 @@ function applyProfile() {
   if (currentProfile?.school && !currentCampus) setCampus(currentProfile.school);
   if (!$("pSchool").value.trim()) $("pSchool").value = currentCampus || school;
   renderAuth();
-  renderAll();
+  renderAll();$("profileAvatar").value = currentProfile?.avatarId || "boy1";
 }
 
 
