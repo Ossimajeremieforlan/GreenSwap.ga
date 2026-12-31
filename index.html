@@ -2055,12 +2055,16 @@ function openListing(id) {
   contact.hidden = !p.sellerUid ||
     (currentUser && currentUser.uid === p.sellerUid);
 
-  showPage("listingDetail");
-    }function card(p) {
+    showPage("listingDetail");
+}
+
+function card(p) {
   const mine = !!currentUser && currentUser.uid === p.sellerUid;
   const boosted = isBoosted(p);
   const pending = mine && p.boostPlan && p.boostPlan !== "none" && !boosted;
-   let action = "";
+
+  let action = "";
+
   if (mine) {
     action = `<button class="action btn-danger" data-act="delete" data-id="${safe(p.id)}">🗑️ Supprimer mon annonce</button>`;
   } else if (p.sellerUid && currentUser) {
@@ -2068,7 +2072,8 @@ function openListing(id) {
   } else if (p.sellerUid) {
     action = `<button class="action btn-green" data-act="login">Connecte-toi pour contacter</button>`;
   }
-  return `<article class="listing">
+
+  return `<article class="listing" data-act="open-listing" data-id="${safe(p.id)}" style="cursor:pointer">
     <button type="button"
       class="gs-favorite-btn ${favoriteIds.has(p.id) ? "active" : ""}"
       data-act="favorite"
@@ -2077,7 +2082,9 @@ function openListing(id) {
       aria-pressed="${favoriteIds.has(p.id)}">
       ${favoriteIds.has(p.id) ? "♥" : "♡"}
     </button>
+
     <div class="product-icon">${CAT_ICON[p.category] || "📦"}</div>
+
     <div class="product-info">
       ${boosted ? '<span class="badge boosted">⭐ BOOST</span>' : ""}
       ${pending ? '<span class="badge pending">⏳ Boost en attente de paiement</span>' : ""}
@@ -2087,8 +2094,9 @@ function openListing(id) {
       ${p.description ? `<p class="desc">${safe(String(p.description).slice(0, 120))}</p>` : ""}
       <div class="price">${Number(p.price).toLocaleString("fr-FR")} FCFA</div>
       ${action}
-    </div></article>`;
-}
+    </div>
+  </article>`;
+                                           }
 function scrollListings(id, direction) {
   const container = document.getElementById(id);
   if (!container) return;
