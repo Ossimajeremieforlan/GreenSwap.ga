@@ -1880,6 +1880,7 @@ header.gs-header {
   </div>
 </section>
 
+
 <section id="profile" class="page gs-profile">
 
   <div class="gs-profile-cover">
@@ -1887,10 +1888,12 @@ header.gs-header {
       <div class="gs-profile-avatar">
         <img id="profileAvatarPreview" src="boy1.png" alt="Avatar du profil">
       </div>
+
       <div class="gs-profile-name">
         <h2 id="profileDisplayName">Mon profil</h2>
-        <p id="profileDisplaySchool">Établissement à renseigner</p>
+        <p id="profileDisplaySchool">📍 Établissement à renseigner</p>
       </div>
+
       <button type="button" class="gs-edit-profile"
         onclick="document.getElementById('profileForm').hidden=false">
         Modifier le profil
@@ -1899,7 +1902,8 @@ header.gs-header {
   </div>
 
   <div class="gs-profile-bio">
-    <p>Ensemble pour une école plus solidaire au Gabon 💚💛💙</p>
+    <p>💚💛💙 Ensemble pour une école plus solidaire au Gabon.</p>
+    <p>🌿 Membre de la communauté GreenSwap</p>
   </div>
 
   <div class="gs-profile-stats">
@@ -1912,7 +1916,26 @@ header.gs-header {
   <div class="gs-followers-preview">
     <div class="gs-followers-avatars">👤 👤 👤</div>
     <span>Communauté GreenSwap</span>
-    <span class="muted">Les abonnés apparaîtront ici.</span>
+    <span class="muted">Tes abonnés apparaîtront ici.</span>
+  </div>
+
+  <div class="gs-establishment-card">
+    <div class="gs-establishment-heading">
+      <h3>🏫 Établissement</h3>
+      <span>GreenSwap</span>
+    </div>
+    <div class="gs-establishment-content">
+      <div class="gs-establishment-photo">🇬🇦</div>
+      <div>
+        <h3 id="gsEstablishmentName">Mon établissement</h3>
+        <p id="gsEstablishmentInfo">Établissement scolaire du Gabon</p>
+        <p>🌱 Communauté scolaire GreenSwap</p>
+      </div>
+    </div>
+    <div class="gs-establishment-footer">
+      <span>📚 Communauté scolaire</span>
+      <span>🇬🇦 Gabon</span>
+    </div>
   </div>
 
   <div class="panel gs-profile-account" id="gsAccount">
@@ -2018,7 +2041,9 @@ header.gs-header {
   </div>
 
   <div class="gs-profile-section">
-    <div class="heading"><h3>Transactions récentes</h3></div>
+    <div class="heading">
+      <h3>Transactions récentes</h3>
+    </div>
     <p class="muted">Ton historique d'échanges apparaîtra ici.</p>
   </div>
 
@@ -2031,6 +2056,7 @@ header.gs-header {
   <button class="action" id="adminBtn" type="button" hidden
     onclick="showPage('admin')">Tableau de bord DG</button>
 </section>
+
 
 <section id="vip" class="page">
  <h2>⭐ Abonnements vendeurs</h2>
