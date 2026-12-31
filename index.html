@@ -1882,12 +1882,22 @@ const norm = s => String(s || "").trim().toLowerCase();
 
 let toastTimer;
 function notify(message, type = "success") {
-  const t = $("gsToast");
+  let t = $("gsToast");
+
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "gsToast";
+    document.body.appendChild(t);
+  }
+
   t.textContent = message;
   t.className = type;
   t.style.display = "block";
+
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.style.display = "none"; }, 4000);
+  toastTimer = setTimeout(() => {
+    t.style.display = "none";
+  }, 5000);
 }
 
 let confirmResolver = null;
