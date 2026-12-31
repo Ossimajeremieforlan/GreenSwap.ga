@@ -2619,13 +2619,17 @@ function renderAuth() {
 
 function applyProfile() {
   $("profileName").value = currentProfile?.name || "";
+  $("profileAvatar").value = currentProfile?.avatarId || "boy1";
+
   const school = currentProfile?.school || currentCampus || "";
   $("profileSchool").value = school;
+
   if (currentProfile?.school && !currentCampus) setCampus(currentProfile.school);
   if (!$("pSchool").value.trim()) $("pSchool").value = currentCampus || school;
+
   renderAuth();
-  renderAll();$("profileAvatar").value = currentProfile?.avatarId || "boy1";
-}
+  renderAll();
+  }
 
 
 $("gsSignup").addEventListener("submit", async e => {
