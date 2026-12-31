@@ -2695,7 +2695,9 @@ function avatarEmoji(id) {
   };
 
   return avatars[id] || "👤";
-} function initAvatarPicker() { function avatarPath(id) {
+}
+
+function avatarPath(id) {
   const paths = {
     boy1:"boy1.png", boy2:"boy2.png",
     boy3:"boy3.png", boy4:"boy4.png",
@@ -2710,6 +2712,8 @@ function avatarEmoji(id) {
   };
   return paths[id] || "boy1.png";
 }
+
+function initAvatarPicker() {
   const grid = $("gsAvatarGrid");
   const select = $("profileAvatar");
 
