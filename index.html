@@ -2025,7 +2025,38 @@ function filteredListings() {
   }).sort((a, b) => (isBoosted(b) - isBoosted(a)) || (createdMs(b) - createdMs(a)));
 }
 
-function card(p) {
+function openListing(id) {
+  const p = allListings.find(item => item.id === id);
+
+  if (!p) {
+    notify("Annonce introuvable.");
+    return;
+  }
+
+  $("detailIcon").textContent = CAT_ICON[p.category] || "📦";
+  $("detailName").textContent = p.name || "Article";
+  $("detailSchool").textContent = p.school || "Gabon";
+
+  $("detailCondition").textContent = p.condition
+    ? "État : " + p.condition
+    : "État non précisé";
+
+  $("detailPrice").textContent =
+    Number(p.price || 0).toLocaleString("fr-FR") + " FCFA";
+
+  $("detailDescription").textContent =
+    p.description || "Aucune description disponible.";
+
+  $("detailViews").textContent =
+    "👁️ " + Number(p.views || 0) + " vue(s)";
+
+  const contact = $("detailContact");
+  contact.dataset.id = p.id;
+  contact.hidden = !p.sellerUid ||
+    (currentUser && currentUser.uid === p.sellerUid);
+
+  showPage("listingDetail");
+    }function card(p) {
   const mine = !!currentUser && currentUser.uid === p.sellerUid;
   const boosted = isBoosted(p);
   const pending = mine && p.boostPlan && p.boostPlan !== "none" && !boosted;
