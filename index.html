@@ -2634,7 +2634,7 @@ function avatarEmoji(id) {
   $("gsLogout").hidden = !u;
   $("profileForm").hidden = !u;
   $("publishLoginHint").hidden = !!u;
-  $("headerAvatar").textContent = u ? initials(currentName()) : "👤";
+  $("headerAvatar").textContent = u ? avatarEmoji(currentProfile?.avatarId) : "👤";
 }
 
 function applyProfile() {
