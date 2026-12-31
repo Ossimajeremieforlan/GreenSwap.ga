@@ -2680,7 +2680,21 @@ function avatarEmoji(id) {
   };
 
   return avatars[id] || "👤";
-} function initAvatarPicker() {
+} function initAvatarPicker() { function avatarPath(id) {
+  const paths = {
+    boy1:"boy1.png", boy2:"boy2.png",
+    boy3:"boy3.png", boy4:"boy4.png",
+    boy5:"avatars/boy5.png",
+    girl1:"girl1.png", girl2:"girl2.png",
+    girl3:"girl3.png", girl4:"avatars/girl4.png",
+    girl5:"girl5.png",
+    oldman:"avatars/oldman.png",
+    oldwoman:"oldwoman.png",
+    hood1:"hood1.png", hood2:"avatars/hood2.png",
+    plus1:"plus1.png"
+  };
+  return paths[id] || "boy1.png";
+}
   const grid = $("gsAvatarGrid");
   const select = $("profileAvatar");
 
