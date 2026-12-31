@@ -2072,7 +2072,9 @@ function openListing(id) {
     p.description || "Aucune description disponible.";
 
   $("detailViews").textContent =
-    "👁️ " + Number(p.views || 0) + " vue(s)";refreshListingViews(p);
+    "👁️ " + Number(p.views || 0) + " vue(s)";
+  
+  refreshListingViews(p);
 
   const contact = $("detailContact");
   contact.dataset.id = p.id;
