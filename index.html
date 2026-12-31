@@ -1595,102 +1595,156 @@ header.gs-header {
   </div>
 </section>
 
-<section id="profile" class="page">
- <h2>Mon profil</h2>
- <div class="panel" id="gsAccount">
-  <h3>Compte GreenSwap</h3>
-  <p id="gsStatus">Tu n'es pas connecté.</p>
-  <div id="gsGuestForms">
-   <form id="gsSignup">
-  <label>Nom complet</label>
-  <input id="gsName" placeholder="Ton nom" required maxlength="60" autocomplete="name">
+<section id="profile" class="page gs-profile">
 
-  <label>Adresse e-mail</label>
-  <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required autocomplete="email">
-
-  <label>Ton établissement</label>
-  <input id="gsSignupSchool"
-    list="campusOptions"
-    placeholder="Rechercher ton établissement"
-    required
-    maxlength="120"
-    autocomplete="off">
-
-  <label>Mot de passe</label>
-  <input id="gsPassword" type="password" minlength="6"
-    placeholder="6 caractères minimum"
-    required autocomplete="new-password">
-
-  <button class="action">Créer mon compte</button>
-   </form>
-   <hr>
-   <form id="gsLogin">
-    <input id="gsLoginEmail" type="email" placeholder="Adresse e-mail" required autocomplete="email">
-    <input id="gsLoginPassword" type="password" placeholder="Mot de passe" required autocomplete="current-password">
-    <button class="action">Se connecter</button>
-    <button type="button" class="link-btn" id="gsReset">Mot de passe oublié ?</button>
-   </form>
+  <div class="gs-profile-cover">
+    <div class="gs-profile-identity">
+      <div class="gs-profile-avatar">
+        <img id="profileAvatarPreview" src="boy1.png" alt="Avatar du profil">
+      </div>
+      <div class="gs-profile-name">
+        <h2 id="profileDisplayName">Mon profil</h2>
+        <p id="profileDisplaySchool">Établissement à renseigner</p>
+      </div>
+      <button type="button" class="gs-edit-profile"
+        onclick="document.getElementById('profileForm').hidden=false">
+        Modifier le profil
+      </button>
+    </div>
   </div>
-  <button class="action" id="gsLogout" type="button" hidden>Se déconnecter</button>
- </div>
 
- <div class="panel" id="profileForm" hidden>
-  <label>Nom</label>
-  <input id="profileName" maxlength="60" placeholder="Ton nom">
-  <label>Établissement</label>
-  <input id="profileSchool" list="campusOptions" maxlength="120" 
-    <label>Choisis ton avatar</label>
-<div class="gs-avatar-grid" id="gsAvatarGrid">
-  <button type="button" data-avatar="boy1"><img src="boy1.png"><small>Garçon 1</small></button>
-  <button type="button" data-avatar="boy2"><img src="boy2.png"><small>Lunettes</small></button>
-  <button type="button" data-avatar="boy3"><img src="boy3.png"><small>Souriant</small></button>
-  <button type="button" data-avatar="boy4"><img src="boy4.png"><small>Bouclé</small></button>
-  <button type="button" data-avatar="boy5"><img src="avatars/boy5.png"><small>Casquette</small></button>
-  <button type="button" data-avatar="girl1"><img src="girl1.png"><small>Tresses</small></button>
-  <button type="button" data-avatar="girl2"><img src="girl2.png"><small>Chignon</small></button>
-  <button type="button" data-avatar="girl3"><img src="girl3.png"><small>Élégante</small></button>
-  <button type="button" data-avatar="girl4"><img src="avatars/girl4.png"><small>Boucles</small></button>
-  <button type="button" data-avatar="girl5"><img src="girl5.png"><small>Lunettes</small></button>
-  <button type="button" data-avatar="oldman"><img src="avatars/oldman.png"><small>Ancien</small></button>
-  <button type="button" data-avatar="oldwoman"><img src="oldwoman.png"><small>Ancienne</small></button>
-  <button type="button" data-avatar="hood1"><img src="hood1.png"><small>Cagoule 1</small></button>
-  <button type="button" data-avatar="hood2"><img src="avatars/hood2.png"><small>Cagoule 2</small></button>
-  <button type="button" data-avatar="plus1"><img src="plus1.png"><small>Grande carrure</small></button>
-</div>
-<select id="profileAvatar" hidden>
-  <option value="boy1">Garçon 1</option>
-  <option value="boy2">Garçon 2</option>
-  <option value="boy3">Garçon 3</option>
-  <option value="boy4">Garçon 4</option>
-  <option value="boy5">Garçon 5</option>
-  <option value="girl1">Fille 1</option>
-  <option value="girl2">Fille 2</option>
-  <option value="girl3">Fille 3</option>
-  <option value="girl4">Fille 4</option>
-  <option value="girl5">Fille 5</option>
-  <option value="oldman">Homme âgé</option>
-  <option value="oldwoman">Femme âgée</option>
-  <option value="hood1">Cagoule 1</option>
-  <option value="hood2">Cagoule 2</option>
-  <option value="plus1">Grande carrure</option>
-</select>
-   <button class="action" id="saveProfileBtn" type="button">Enregistrer</button>
- </div>
+  <div class="gs-profile-bio">
+    <p>Ensemble pour une école plus solidaire au Gabon 💚💛💙</p>
+  </div>
 
- <div class="panel">
-  <h3>⭐ Espace vendeur</h3>
-  <p>VIP Starter : 1 500 FCFA/mois</p>
-  <p>VIP Premium : 3 000 FCFA/mois</p>
-  <p>Boosts : 500 FCFA / 48 h · 1 000 FCFA / 7 jours · 2 000 FCFA / 15 jours</p>
-  <button class="action" type="button" onclick="showPage('vip')">Voir les abonnements</button>
- </div>
- <div class="panel">
-  <h3>📊 Mes statistiques</h3>
-  <p>Annonces publiées : <strong id="myCount">0</strong></p>
-  <p>Transactions enregistrées : 0</p>
-  <p class="muted">Les statistiques de transactions seront disponibles avec l'activation des paiements.</p>
- </div>
- <button class="action" id="adminBtn" type="button" hidden onclick="showPage('admin')">Tableau de bord DG</button>
+  <div class="gs-profile-stats">
+    <div><strong id="myCount">0</strong><span>Annonces</span></div>
+    <div><strong id="gsFollowersCount">0</strong><span>Abonnés</span></div>
+    <div><strong id="gsFollowingCount">0</strong><span>Abonnements</span></div>
+    <div><strong id="gsExchangesCount">0</strong><span>Échanges</span></div>
+  </div>
+
+  <div class="gs-followers-preview">
+    <div class="gs-followers-avatars">👤 👤 👤</div>
+    <span>Communauté GreenSwap</span>
+    <span class="muted">Les abonnés apparaîtront ici.</span>
+  </div>
+
+  <div class="panel gs-profile-account" id="gsAccount">
+    <h3>Mon compte</h3>
+    <p id="gsStatus">Tu n'es pas connecté.</p>
+
+    <div id="gsGuestForms">
+      <form id="gsSignup">
+        <label>Nom complet</label>
+        <input id="gsName" placeholder="Ton nom" required maxlength="60" autocomplete="name">
+
+        <label>Adresse e-mail</label>
+        <input id="gsEmail" type="email" placeholder="Ton adresse e-mail" required autocomplete="email">
+
+        <label>Ton établissement</label>
+        <input id="gsSignupSchool" list="campusOptions"
+          placeholder="Rechercher ton établissement" required maxlength="120" autocomplete="off">
+
+        <label>Mot de passe</label>
+        <input id="gsPassword" type="password" minlength="6"
+          placeholder="6 caractères minimum" required autocomplete="new-password">
+
+        <button class="action" type="submit">Créer mon compte</button>
+      </form>
+
+      <hr>
+
+      <form id="gsLogin">
+        <input id="gsLoginEmail" type="email" placeholder="Adresse e-mail" required autocomplete="email">
+        <input id="gsLoginPassword" type="password" placeholder="Mot de passe" required autocomplete="current-password">
+        <button class="action" type="submit">Se connecter</button>
+        <button type="button" class="link-btn" id="gsReset">Mot de passe oublié ?</button>
+      </form>
+    </div>
+
+    <button class="action" id="gsLogout" type="button" hidden>Se déconnecter</button>
+  </div>
+
+  <div class="panel gs-profile-edit" id="profileForm" hidden>
+    <h3>Modifier mes informations</h3>
+
+    <label>Nom affiché</label>
+    <input id="profileName" maxlength="60" placeholder="Ton nom">
+
+    <label>Établissement</label>
+    <input id="profileSchool" list="campusOptions" maxlength="120">
+
+    <label>Choisir mon avatar</label>
+    <div class="gs-avatar-grid" id="gsAvatarGrid">
+      <button type="button" data-avatar="boy1"><img src="boy1.png"><small>Garçon 1</small></button>
+      <button type="button" data-avatar="boy2"><img src="boy2.png"><small>Lunettes</small></button>
+      <button type="button" data-avatar="boy3"><img src="boy3.png"><small>Souriant</small></button>
+      <button type="button" data-avatar="boy4"><img src="boy4.png"><small>Bouclé</small></button>
+      <button type="button" data-avatar="boy5"><img src="avatars/boy5.png"><small>Casquette</small></button>
+      <button type="button" data-avatar="girl1"><img src="girl1.png"><small>Tresses</small></button>
+      <button type="button" data-avatar="girl2"><img src="girl2.png"><small>Chignon</small></button>
+      <button type="button" data-avatar="girl3"><img src="girl3.png"><small>Élégante</small></button>
+      <button type="button" data-avatar="girl4"><img src="avatars/girl4.png"><small>Boucles</small></button>
+      <button type="button" data-avatar="girl5"><img src="girl5.png"><small>Lunettes</small></button>
+      <button type="button" data-avatar="oldman"><img src="avatars/oldman.png"><small>Ancien</small></button>
+      <button type="button" data-avatar="oldwoman"><img src="oldwoman.png"><small>Ancienne</small></button>
+      <button type="button" data-avatar="hood1"><img src="hood1.png"><small>Cagoule 1</small></button>
+      <button type="button" data-avatar="hood2"><img src="avatars/hood2.png"><small>Cagoule 2</small></button>
+      <button type="button" data-avatar="plus1"><img src="plus1.png"><small>Grande carrure</small></button>
+    </div>
+
+    <select id="profileAvatar" hidden>
+      <option value="boy1">Garçon 1</option>
+      <option value="boy2">Garçon 2</option>
+      <option value="boy3">Garçon 3</option>
+      <option value="boy4">Garçon 4</option>
+      <option value="boy5">Garçon 5</option>
+      <option value="girl1">Fille 1</option>
+      <option value="girl2">Fille 2</option>
+      <option value="girl3">Fille 3</option>
+      <option value="girl4">Fille 4</option>
+      <option value="girl5">Fille 5</option>
+      <option value="oldman">Homme âgé</option>
+      <option value="oldwoman">Femme âgée</option>
+      <option value="hood1">Cagoule 1</option>
+      <option value="hood2">Cagoule 2</option>
+      <option value="plus1">Grande carrure</option>
+    </select>
+
+    <button class="action" id="saveProfileBtn" type="button">Enregistrer</button>
+  </div>
+
+  <div class="gs-profile-tabs">
+    <button class="active" type="button">Annonces</button>
+    <button type="button">Transactions</button>
+    <button type="button">Avis</button>
+    <button type="button">À propos</button>
+  </div>
+
+  <div class="gs-profile-section">
+    <div class="heading">
+      <h3>Mes annonces publiées</h3>
+      <span id="myCountLabel">0 annonce</span>
+    </div>
+    <div id="gsMyListings">
+      <p class="muted">Tes annonces apparaîtront ici.</p>
+    </div>
+  </div>
+
+  <div class="gs-profile-section">
+    <div class="heading"><h3>Transactions récentes</h3></div>
+    <p class="muted">Ton historique d'échanges apparaîtra ici.</p>
+  </div>
+
+  <div class="panel gs-profile-seller">
+    <h3>Espace vendeur</h3>
+    <p>Développe ton activité sur GreenSwap.</p>
+    <button class="action" type="button" onclick="showPage('vip')">Voir les offres</button>
+  </div>
+
+  <button class="action" id="adminBtn" type="button" hidden
+    onclick="showPage('admin')">Tableau de bord DG</button>
 </section>
 
 <section id="vip" class="page">
