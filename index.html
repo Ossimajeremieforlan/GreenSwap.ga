@@ -3310,7 +3310,7 @@ function applyProfile() {
   renderAll();
 }
 
-  const school = currentProfile?.school || currentCampus || "";
+    const school = currentProfile?.school || currentCampus || "";
   $("profileSchool").value = school;
 
   if (currentProfile?.school && !currentCampus) setCampus(currentProfile.school);
