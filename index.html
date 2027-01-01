@@ -3357,19 +3357,6 @@ function initAvatarPicker() {
   });
 }
 
-  if (!grid || !select) return;
-
-  grid.querySelectorAll("[data-avatar]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      select.value = btn.dataset.avatar;
-
-      grid.querySelectorAll("button").forEach(b => {
-        b.classList.toggle("selected", b === btn);
-      });
-    });
-  });
-}
-
 initAvatarPicker(); function renderAuth() {
   const u = currentUser;
   $("gsStatus").textContent = u ? "Connecté : " + u.email : "Tu n'es pas connecté.";
