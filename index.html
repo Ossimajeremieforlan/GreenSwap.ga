@@ -2842,7 +2842,40 @@ window.importEstuaireSchools = async function () {
   }
 };
 
-function renderAll() { renderListings(); renderStats(); renderAdmin(); }
+function renderEstablishmentCard() {
+  const label = currentProfile?.school || currentCampus || "";
+  const school = allSchools.find(s =>
+    norm(`${s.name} — ${s.city}`) === norm(label)
+  ) || allSchools.find(s => norm(s.name) === norm(label));
+
+  $("gsEstablishmentName").textContent =
+    school?.name || label || "Mon établissement";
+
+  $("gsEstablishmentInfo").textContent =
+    school
+      ? [school.type, school.level].filter(Boolean).join(" · ") || "Établissement scolaire"
+      : "Établissement scolaire";
+
+  $("gsEstablishmentLocation").textContent =
+    "📍 " + (school?.city || "Ville non renseignée") +
+    (school?.province ? " — " + school.province : "") + ", Gabon";
+
+  $("gsSchoolType").textContent = school?.type || "Communauté scolaire";
+
+  $("gsSchoolListings").textContent = allListings.filter(p =>
+    norm(p.school) === norm(label)
+  ).length;
+
+  $("gsSchoolMembers").textContent = "—";
+  $("gsSchoolVerified").hidden = true;
+}
+
+function renderAll() {
+  renderListings();
+  renderStats();
+  renderAdmin();
+  renderEstablishmentCard();
+    }
 
 onSnapshot(
   query(collection(db, "listings"), orderBy("createdAt", "desc"), limit(300)),
