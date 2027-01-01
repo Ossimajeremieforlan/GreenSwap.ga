@@ -2462,6 +2462,29 @@ header.gs-header {
   </button>
 </div>
 
+
+<script>
+window.showPage = function(id) {
+  const page = document.getElementById(id);
+
+  if (!page) {
+    console.error("Page introuvable :", id);
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(function(p) {
+    p.classList.remove("show");
+  });
+
+  page.classList.add("show");
+
+  document.querySelectorAll(".bottom button").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.page === id);
+  });
+
+  window.scrollTo(0, 0);
+};
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
