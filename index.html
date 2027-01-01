@@ -3310,16 +3310,6 @@ function applyProfile() {
   renderAll();
 }
 
-    const school = currentProfile?.school || currentCampus || "";
-  $("profileSchool").value = school;
-
-  if (currentProfile?.school && !currentCampus) setCampus(currentProfile.school);
-  if (!$("pSchool").value.trim()) $("pSchool").value = currentCampus || school;
-
-  renderAuth();
-  renderAll();
-  }
-
 
 $("gsSignup").addEventListener("submit", async e => {
   e.preventDefault();
