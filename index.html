@@ -3243,9 +3243,39 @@ function avatarPath(id) {
   return paths[id] || "boy1.png";
 }
 
+function openProfileEditor() {
+  if (!currentUser) {
+    requireLogin("profile");
+    return;
+  }
+
+  applyProfile();
+  $("profileForm").hidden = false;
+  $("profileForm").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
 function initAvatarPicker() {
   const grid = $("gsAvatarGrid");
   const select = $("profileAvatar");
+
+  if (!grid || !select) return;
+
+  grid.querySelectorAll("[data-avatar]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const avatarId = btn.dataset.avatar;
+      select.value = avatarId;
+
+      grid.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("selected", b === btn);
+      });
+
+      $("profileAvatarPreview").src = avatarPath(avatarId);
+    });
+  });
+}
 
   if (!grid || !select) return;
 
