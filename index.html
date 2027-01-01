@@ -2155,29 +2155,39 @@ header.gs-header {
     <button class="action" id="saveProfileBtn" type="button">Enregistrer</button>
   </div>
 
-  <div class="gs-profile-tabs">
-    <button class="active" type="button">Annonces</button>
-    <button type="button">Transactions</button>
-    <button type="button">Avis</button>
-    <button type="button">À propos</button>
-  </div>
+  <div class="gs-profile-tabs" id="gsProfileTabs">
+  <button class="active" type="button" data-tab="listings">Annonces</button>
+  <button type="button" data-tab="transactions">Transactions</button>
+  <button type="button" data-tab="reviews">Avis</button>
+  <button type="button" data-tab="about">À propos</button>
+</div>
 
-  <div class="gs-profile-section">
-    <div class="heading">
-      <h3>Mes annonces publiées</h3>
-      <span id="myCountLabel">0 annonce</span>
-    </div>
-    <div id="gsMyListings">
-      <p class="muted">Tes annonces apparaîtront ici.</p>
-    </div>
+<div class="gs-profile-section" id="gsTabListings">
+  <div class="heading">
+    <h3>Mes annonces publiées</h3>
+    <span id="myCountLabel">0 annonce</span>
   </div>
+  <div id="gsMyListings">
+    <p class="muted">Tes annonces apparaîtront ici.</p>
+  </div>
+</div>
 
-  <div class="gs-profile-section">
-    <div class="heading">
-      <h3>Transactions récentes</h3>
-    </div>
-    <p class="muted">Ton historique d'échanges apparaîtra ici.</p>
-  </div>
+<div class="gs-profile-section" id="gsTabTransactions" hidden>
+  <h3>Transactions récentes</h3>
+  <p class="muted">Ton historique d'échanges apparaîtra ici.</p>
+</div>
+
+<div class="gs-profile-section" id="gsTabReviews" hidden>
+  <h3>Mes avis</h3>
+  <p class="muted">Les avis reçus apparaîtront ici.</p>
+</div>
+
+<div class="gs-profile-section" id="gsTabAbout" hidden>
+  <h3>À propos de moi</h3>
+  <p>Bienvenue sur mon profil GreenSwap.</p>
+  <p id="gsAboutName">Nom : non renseigné</p>
+  <p id="gsAboutSchool">Établissement : non renseigné</p>
+</div>
 
   <div class="panel gs-profile-seller">
     <h3>Espace vendeur</h3>
