@@ -2624,13 +2624,13 @@ function requireLogin(returnTo) {
   notify("Connecte-toi ou crée un compte d'abord.", "warning");
   showPage("profile");
 }
+
 function goAfterLogin() {
-  if (afterLoginPage) {
-    const p = afterLoginPage;
-    afterLoginPage = null;
-    showPage(p);
-  }
+  const destination = afterLoginPage || "profile";
+  afterLoginPage = null;
+  showPage(destination);
 }
+
 
 /* ---------- Annonces ---------- */
 const CAT_ICON = { Livres: "📚", Fournitures: "✏️", Services: "🛠️" };
