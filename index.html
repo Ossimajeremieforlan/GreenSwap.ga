@@ -2879,7 +2879,37 @@ function renderEstablishmentCard() {
   $("gsSchoolMembers").textContent = "—";
   $("gsSchoolVerified").hidden = true;
 }
+function initProfileTabs() {
+  const tabs = document.querySelectorAll("#gsProfileTabs button");
 
+  tabs.forEach(button => {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.tab;
+
+      tabs.forEach(tab => {
+        tab.classList.toggle("active", tab === button);
+      });
+
+      ["listings", "transactions", "reviews", "about"].forEach(name => {
+        const panel = $("gsTab" +
+          name.charAt(0).toUpperCase() + name.slice(1));
+
+        if (panel) panel.hidden = name !== selected;
+      });
+
+      if (selected === "about") {
+        $("gsAboutName").textContent =
+          "Nom : " + ($("profileDisplayName").textContent || "Non renseigné");
+
+        $("gsAboutSchool").textContent =
+          "Établissement : " +
+          ($("profileDisplaySchool").textContent || "Non renseigné");
+      }
+    });
+  });
+}
+
+initProfileTabs();
 function renderAll() {
   renderListings();
   renderStats();
