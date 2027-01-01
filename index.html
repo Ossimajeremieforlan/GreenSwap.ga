@@ -1712,12 +1712,30 @@ header.gs-header {
 
   <input id="searchInput" placeholder="Rechercher un produit, un créateur...">
 
-  <div class="filters" id="categoryFilters">
-    <button type="button" class="active" data-cat="Tous">Tous</button>
-    <button type="button" data-cat="Livres">📚 Livres</button>
-    <button type="button" data-cat="Fournitures">✏️ Fournitures</button>
-    <button type="button" data-cat="Services">🛠️ Services</button>
-    <button type="button" data-cat="__campus">📍 Mon établissement</button>
+  <div class="gs-universes" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0;">
+  <button type="button" onclick="showPage('search')" style="text-align:left;background:#eaf5ff;border:1px solid #c9e1f5;border-radius:18px;padding:17px;color:#145b91;">
+    <span style="font-size:30px;">💻</span>
+    <strong style="display:block;font-size:16px;margin:9px 0;">GreenSwap Tech</strong>
+    <small>Technologie et équipements</small>
+  </button>
+
+  <button type="button" onclick="showPage('search')" style="text-align:left;background:#eaf8ef;border:1px solid #ccebd8;border-radius:18px;padding:17px;color:#087c5a;">
+    <span style="font-size:30px;">🛍️</span>
+    <strong style="display:block;font-size:16px;margin:9px 0;">GreenSwap Boutiques</strong>
+    <small>Nos boutiques et partenaires</small>
+  </button>
+
+  <button type="button" onclick="showPage('search')" style="text-align:left;background:#fff5df;border:1px solid #f2dfaa;border-radius:18px;padding:17px;color:#956a12;">
+    <span style="font-size:30px;">🎨</span>
+    <strong style="display:block;font-size:16px;margin:9px 0;">GreenSwap Créateurs</strong>
+    <small>Talents et créations africaines</small>
+  </button>
+
+  <button type="button" onclick="showPage('search')" style="text-align:left;background:#f4edff;border:1px solid #dfd0f5;border-radius:18px;padding:17px;color:#7044a2;">
+    <span style="font-size:30px;">🧑‍🎨</span>
+    <strong style="display:block;font-size:16px;margin:9px 0;">GreenSwap Avatars</strong>
+    <small>Avatars et univers numériques</small>
+  </button>
   </div>
 
  <div class="heading">
