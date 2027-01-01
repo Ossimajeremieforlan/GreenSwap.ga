@@ -1925,18 +1925,37 @@ header.gs-header {
       <span>GreenSwap</span>
     </div>
     <div class="gs-establishment-content">
-      <div class="gs-establishment-photo">🇬🇦</div>
-      <div>
-        <h3 id="gsEstablishmentName">Mon établissement</h3>
-        <p id="gsEstablishmentInfo">Établissement scolaire du Gabon</p>
-        <p>🌱 Communauté scolaire GreenSwap</p>
+      
+<div class="gs-establishment-card" id="gsEstablishmentCard">
+  <div class="gs-establishment-heading">
+    <h3>🏫 Établissement</h3>
+    <button type="button" onclick="showPage('campus')">Voir ›</button>
+  </div>
+
+  <div class="gs-establishment-content">
+    <div class="gs-establishment-photo" id="gsEstablishmentPhoto">
+      🏫
+    </div>
+
+    <div class="gs-establishment-details">
+      <h3 id="gsEstablishmentName">Mon établissement</h3>
+      <span class="gs-school-verified" id="gsSchoolVerified" hidden>✓ Vérifié</span>
+      <p id="gsEstablishmentInfo">Établissement scolaire</p>
+      <p id="gsEstablishmentLocation">📍 Ville, Gabon</p>
+      <div class="gs-school-status">
+        <span>● Référencé</span>
+        <span id="gsSchoolType">Communauté scolaire</span>
       </div>
     </div>
-    <div class="gs-establishment-footer">
-      <span>📚 Communauté scolaire</span>
-      <span>🇬🇦 Gabon</span>
-    </div>
   </div>
+
+  <div class="gs-establishment-footer">
+    <div><span>👥</span><strong id="gsSchoolMembers">0</strong><small>Membres</small></div>
+    <div><span>📚</span><strong id="gsSchoolListings">0</strong><small>Annonces</small></div>
+    <div><span>🌱</span><strong>GreenSwap</strong><small>Communauté</small></div>
+  </div>
+</div>
+
 
   <div class="panel gs-profile-account" id="gsAccount">
     <h3>Mon compte</h3>
