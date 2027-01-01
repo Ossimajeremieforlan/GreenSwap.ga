@@ -3270,14 +3270,45 @@ initAvatarPicker(); function renderAuth() {
   : "👤";
 }
 
+function updateProfileHeader() {
+  const name = currentProfile?.name || "Mon profil";
+  const school = currentProfile?.school || currentCampus || "";
+
+  $("profileDisplayName").textContent = name;
+  $("profileDisplaySchool").textContent =
+    school ? "📍 " + school : "📍 Établissement à renseigner";
+
+  const avatar = avatarPath(currentProfile?.avatarId || "boy1");
+  $("profileAvatarPreview").src = avatar;
+  $("profileAvatarPreview").alt = "Avatar de " + name;
+}
+
 function applyProfile() {
   $("profileName").value = currentProfile?.name || "";
-  $("profileAvatar").value = currentProfile?.avatarId || "boy1"; $("gsAvatarGrid").querySelectorAll("button").forEach(btn => {
-  btn.classList.toggle(
-    "selected",
-    btn.dataset.avatar === $("profileAvatar").value
-  );
-});
+  $("profileAvatar").value = currentProfile?.avatarId || "boy1";
+
+  $("gsAvatarGrid").querySelectorAll("button").forEach(btn => {
+    btn.classList.toggle(
+      "selected",
+      btn.dataset.avatar === $("profileAvatar").value
+    );
+  });
+
+  const school = currentProfile?.school || currentCampus || "";
+  $("profileSchool").value = school;
+
+  if (currentProfile?.school && !currentCampus) {
+    setCampus(currentProfile.school);
+  }
+
+  if (!$("pSchool").value.trim()) {
+    $("pSchool").value = currentCampus || school;
+  }
+
+  updateProfileHeader();
+  renderAuth();
+  renderAll();
+}
 
   const school = currentProfile?.school || currentCampus || "";
   $("profileSchool").value = school;
