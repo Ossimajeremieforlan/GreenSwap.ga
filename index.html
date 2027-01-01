@@ -1694,25 +1694,31 @@ header.gs-header {
 
 
 <main>
+  <section id="home" class="page show">
   <div class="diaspora-welcome">
-  <div>
-    <strong>Bienvenue sur GreenSwap 👋</strong>
-    <p>Votre espace diaspora africaine</p>
+    <div>
+      <strong>Bienvenue sur GreenSwap 👋</strong>
+      <p>Votre espace diaspora africaine</p>
+    </div>
+    <button type="button" onclick="showPage('profile')">🌍 Mon espace</button>
   </div>
-  <button type="button" onclick="showPage('profile')">🌍 Mon espace</button>
-</div>
 
-<section class="hero">
-  <span class="hero-tag">🇬🇦 GABON D'ABORD</span>
-  <h1>Né au Gabon,<br>grandi en Afrique,<br><em>connecté à l'Europe.</em></h1>
-  <p>Vendez, achetez, aidez votre famille et soutenez vos créateurs en payant en euros.</p>
-  <button type="button" onclick="showPage('search')">Découvrir →</button>
-</section>
-  <button type="button" data-cat="Livres">📚 Livres</button>
-  <button type="button" data-cat="Fournitures">✏️ Fournitures</button>
-  <button type="button" data-cat="Services">🛠️ Services</button>
-  <button type="button" data-cat="__campus">📍 Mon établissement</button>
- </div>
+  <section class="hero">
+    <span class="hero-tag">🇬🇦 GABON D'ABORD</span>
+    <h1>Né au Gabon,<br>grandi en Afrique,<br><em>connecté à l'Europe.</em></h1>
+    <p>Vendez, achetez, aidez votre famille et soutenez vos créateurs en payant en euros.</p>
+    <button type="button" onclick="showPage('search')">Découvrir →</button>
+  </section>
+
+  <input id="searchInput" placeholder="Rechercher un produit, un créateur...">
+
+  <div class="filters" id="categoryFilters">
+    <button type="button" class="active" data-cat="Tous">Tous</button>
+    <button type="button" data-cat="Livres">📚 Livres</button>
+    <button type="button" data-cat="Fournitures">✏️ Fournitures</button>
+    <button type="button" data-cat="Services">🛠️ Services</button>
+    <button type="button" data-cat="__campus">📍 Mon établissement</button>
+  </div>
 
  <div class="heading">
   <h2>Annonces récentes</h2>
