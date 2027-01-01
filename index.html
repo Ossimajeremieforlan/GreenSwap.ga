@@ -1485,6 +1485,128 @@ header.gs-header {
   color: #526057;
 }
 
+  
+.gs-establishment-card {
+  margin: 12px 0;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #e8ece8;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0000000b;
+}
+
+.gs-establishment-heading,
+.gs-establishment-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gs-establishment-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.gs-establishment-heading button {
+  border: 0;
+  background: transparent;
+  color: #087c5a;
+  font-weight: 700;
+}
+
+.gs-establishment-content {
+  justify-content: flex-start;
+  margin: 15px 0;
+}
+
+.gs-establishment-photo {
+  width: 35%;
+  min-width: 105px;
+  height: 115px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf5ee;
+  font-size: 40px;
+  overflow: hidden;
+}
+
+.gs-establishment-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gs-establishment-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.gs-establishment-details h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.gs-establishment-details p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #68736c;
+}
+
+.gs-school-verified {
+  display: inline-block;
+  color: #087c5a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gs-school-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+  font-size: 10px;
+  color: #087c5a;
+}
+
+.gs-school-status span {
+  padding: 5px 7px;
+  background: #edf7ef;
+  border-radius: 8px;
+}
+
+.gs-establishment-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0ed;
+  text-align: center;
+}
+
+.gs-establishment-footer div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gs-establishment-footer span {
+  font-size: 17px;
+}
+
+.gs-establishment-footer strong {
+  font-size: 12px;
+}
+
+.gs-establishment-footer small {
+  font-size: 10px;
+  color: #68736c;
+}
+
 @media (max-width: 420px) {
   .gs-profile {
     padding-left: 12px;
